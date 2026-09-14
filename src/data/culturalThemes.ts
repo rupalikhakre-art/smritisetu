@@ -1,0 +1,118 @@
+import { CulturalItem, CulturalItemId } from '../types/game';
+
+export const CULTURAL_ITEMS: Record<CulturalItemId, CulturalItem> = {
+  muga_silk: {
+    id: 'muga_silk',
+    name: 'Muga Golden Silk',
+    regionalName: 'মুগা ৰেচম',
+    phoneticName: 'Muga Reshom',
+    culturalContext: 'Endemic wild silk of Assam renowned for its natural shimmering golden luster and centuries of royal weaving heritage.',
+    category: 'textile',
+    svgPath: 'MugaLoom',
+    colorScheme: {
+      bg: '#FEF3C7',
+      border: '#D97706',
+      accent: '#B45309',
+    },
+  },
+  tea_leaves: {
+    id: 'tea_leaves',
+    name: 'Assam Tea Leaves',
+    regionalName: 'চাহ পাত',
+    phoneticName: 'Chah Paat',
+    culturalContext: 'Two tender leaves and a bud hand-plucked from the lush riverbank gardens along the mighty Brahmaputra.',
+    category: 'nature',
+    svgPath: 'TeaLeaf',
+    colorScheme: {
+      bg: '#DCFCE7',
+      border: '#15803D',
+      accent: '#166534',
+    },
+  },
+  majuli_mask: {
+    id: 'majuli_mask',
+    name: 'Majuli Sattra Mask',
+    regionalName: 'মাজুলীৰ মুখা',
+    phoneticName: 'Majulir Mukha',
+    culturalContext: 'Handcrafted bamboo and clay masks created in the Vaishnavite monasteries (Sattras) of the river island Majuli.',
+    category: 'art',
+    svgPath: 'MajuliMask',
+    colorScheme: {
+      bg: '#FFEDD5',
+      border: '#EA580C',
+      accent: '#9A3412',
+    },
+  },
+  kaziranga_rhino: {
+    id: 'kaziranga_rhino',
+    name: 'Kaziranga One-Horned Rhino',
+    regionalName: 'এশিঙীয়া গঁড়',
+    phoneticName: 'Eshingiya Gorh',
+    culturalContext: 'The majestic pride of Kaziranga National Park and symbol of wildlife conservation across Assam.',
+    category: 'wildlife',
+    svgPath: 'Rhino',
+    colorScheme: {
+      bg: '#E0F2FE',
+      border: '#0284C7',
+      accent: '#0369A1',
+    },
+  },
+  jaapi: {
+    id: 'jaapi',
+    name: 'Traditional Jaapi',
+    regionalName: 'অসমীয়া জাপি',
+    phoneticName: 'Asomiya Jaapi',
+    culturalContext: 'Conical woven bamboo and palm leaf headgear adorned with red and black felt motifs, signifying deep respect.',
+    category: 'art',
+    svgPath: 'JaapiHat',
+    colorScheme: {
+      bg: '#FEE2E2',
+      border: '#DC2626',
+      accent: '#991B1B',
+    },
+  },
+  gamosa: {
+    id: 'gamosa',
+    name: 'Phulam Gamosa',
+    regionalName: 'ফুলাম গামোচা',
+    phoneticName: 'Phulam Gamosa',
+    culturalContext: 'White handwoven cotton cloth bordered with delicate red floral embroidery, representing North Eastern honor and warmth.',
+    category: 'textile',
+    svgPath: 'GamosaPattern',
+    colorScheme: {
+      bg: '#FFF1F2',
+      border: '#E11D48',
+      accent: '#BE123C',
+    },
+  },
+  pepa_horn: {
+    id: 'pepa_horn',
+    name: 'Bihu Buffalo Pepa',
+    regionalName: "ম'হৰ শিঙৰ পেঁপা",
+    phoneticName: 'Mohor Shingor Pepa',
+    culturalContext: 'Traditional wind instrument carved from buffalo horn, playing the soulful folk melodies of Rongali Bihu.',
+    category: 'music',
+    svgPath: 'PepaHorn',
+    colorScheme: {
+      bg: '#F3E8FF',
+      border: '#9333EA',
+      accent: '#6B21A8',
+    },
+  },
+  dhol_drum: {
+    id: 'dhol_drum',
+    name: 'Assamese Bihu Dhol',
+    regionalName: 'অসমীয়া ঢোল',
+    phoneticName: 'Asomiya Dhol',
+    culturalContext: 'Rhythmic wooden two-faced drum whose resonant beats celebrate springtime and agrarian harvests.',
+    category: 'music',
+    svgPath: 'BihuDhol',
+    colorScheme: {
+      bg: '#FEF9C3',
+      border: '#CA8A04',
+      accent: '#854D0E',
+    },
+  },
+};
+
+export const CULTURAL_ITEMS_LIST = Object.values(CULTURAL_ITEMS);

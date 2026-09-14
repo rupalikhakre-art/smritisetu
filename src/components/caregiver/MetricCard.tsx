@@ -1,0 +1,65 @@
+import React from 'react';
+import { LucideIcon, ArrowUpRight, ArrowDownRight, Minus } from 'lucide-react';
+
+interface MetricCardProps {
+  title: string;
+  value: string | number;
+  subtext: string;
+  icon: LucideIcon;
+  trend?: {
+    direction: 'up' | 'down' | 'neutral';
+    label: string;
+    isPositive?: boolean;
+  };
+  weightLabel?: string;
+  className?: string;
+}
+
+export const MetricCard: React.FC<MetricCardProps> = ({
+  title,
+  value,
+  subtext,
+  icon: Icon,
+  trend,
+  weightLabel,
+  className = '',
+}) => {
+  return (
+    <div className={`bg-white rounded-3xl border border-warm-border p-5 shadow-warm flex flex-col justify-between ${className}`}>
+      <div className="flex items-start justify-between gap-2">
+        <div className="space-y-1">
+          <div className="flex items-center gap-2">
+            <span className="text-xs font-bold text-stone-500 uppercase tracking-wider">{title}</span>
+            {weightLabel && (
+              <span className="text-[10px] font-semibold bg-stone-100 text-stone-600 px-1.5 py-0.5 rounded">
+                {weightLabel}
+              </span>
+            )}
+          </div>
+          <div className="text-2xl sm:text-3xl font-black text-stone-900 tracking-tight">
+            {value}
+          </div>
+        </div>
+
+        <div className="w-12 h-12 rounded-2xl bg-warm-card border border-warm-border flex items-center justify-center text-stone-700 shrink-0">
+          <Icon className="w-6 h-6 text-amber-700" />
+        </div>
+      </div>
+
+      <div className="mt-4 pt-3 border-t border-stone-100 flex items-center justify-between text-xs">
+        <span className="text-stone-500 font-medium">{subtext}</span>
+
+        {trend && (
+          <div className={`flex items-center gap-0.5 font-bold ${
+            trend.isPositive !== false ? 'text-emerald-700' : 'text-amber-700'
+          }`}>
+            {trend.direction === 'up' && <ArrowUpRight className="w-3.5 h-3.5" />}
+            {trend.direction === 'down' && <ArrowDownRight className="w-3.5 h-3.5" />}
+            {trend.direction === 'neutral' && <Minus className="w-3.5 h-3.5" />}
+            <span>{trend.label}</span>
+          </div>
+        )}
+      </div>
+    </div>
+  );
+};

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <circle cx="32" cy="32" r="30" fill="#FBF9F5" stroke="#D97706" stroke-width="3"/>
+  <!-- Stylized Memory Bridge Arch & Tea Leaf -->
+  <path d="M12 42C18 28 46 28 52 42" stroke="#D97706" stroke-width="4" stroke-linecap="round"/>
+  <path d="M20 42V35M32 42V31M44 42V35" stroke="#D97706" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M32 16C26 20 26 26 32 30C38 26 38 20 32 16Z" fill="#15803D"/>
+  <circle cx="32" cy="30" r="3" fill="#D97706"/>
+</svg>

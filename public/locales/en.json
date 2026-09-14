@@ -1,0 +1,21 @@
+{
+  "app_title": "Smriti Setu",
+  "app_subtitle": "The Memory Bridge",
+  "regional_greeting": "Namaskar",
+  "welcome_patient": "Welcome, Ananya Devi",
+  "serene_day": "May your day be serene, healthy, and full of pleasant memories.",
+  "listen_guidance": "Listen to Today's Guidance",
+  "play_game": "Play Smriti Xorani",
+  "game_subtitle": "Today's Cultural Memory Exercise",
+  "daily_care": "Today's Daily Care",
+  "caregiver_hub": "Caregiver & ASHA Telemetry Hub",
+  "cognitive_stability": "Cognitive Stability Index",
+  "unassisted_accuracy": "Unassisted Accuracy",
+  "average_latency": "Average Latency",
+  "hesitation_rate": "Hesitation Rate",
+  "routine_adherence": "Routine Adherence",
+  "sundowning_alert": "Observed Evening Behavioral Change",
+  "offline_mode": "Offline Mode (Local IDB)",
+  "cloud_synced": "Cloud Synced",
+  "disclaimer": "Interaction support metric, not a medical diagnosis."
+}
