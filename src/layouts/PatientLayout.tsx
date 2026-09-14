@@ -21,7 +21,7 @@ export const PatientLayout: React.FC = () => {
 
       {/* Large Elderly-Friendly Bottom Navigation Bar */}
       <nav 
-        className="fixed bottom-0 left-0 right-0 z-40 bg-white/95 backdrop-blur-md border-t-2 border-warm-border px-3 py-2 shadow-lg"
+        className="fixed bottom-0 left-0 right-0 z-40 bg-white/95 dark:bg-[#1E1C19]/95 backdrop-blur-md border-t-2 border-warm-border dark:border-stone-800 px-3 py-2 shadow-lg"
         aria-label="Patient Navigation"
       >
         <div className="max-w-xl mx-auto grid grid-cols-4 gap-1 sm:gap-2">
@@ -34,13 +34,13 @@ export const PatientLayout: React.FC = () => {
                 to={item.to}
                 className={`touch-target-lg flex flex-col items-center justify-center py-2 px-1 rounded-2xl transition-all ${
                   isActive
-                    ? 'bg-amber-100 text-amber-950 font-bold border-2 border-amber-500 shadow-sm'
-                    : 'text-stone-600 hover:bg-stone-100 hover:text-stone-900 border-2 border-transparent'
+                    ? 'bg-amber-100 dark:bg-amber-900/50 text-amber-950 dark:text-amber-200 font-bold border-2 border-amber-500 dark:border-amber-600 shadow-sm'
+                    : 'text-stone-600 dark:text-stone-400 hover:bg-stone-100 dark:hover:bg-stone-800 hover:text-stone-900 dark:hover:text-stone-100 border-2 border-transparent'
                 }`}
               >
-                <Icon className={`w-6 h-6 sm:w-7 sm:h-7 ${isActive ? 'text-amber-800' : 'text-stone-500'}`} />
+                <Icon className={`w-6 h-6 sm:w-7 sm:h-7 ${isActive ? 'text-amber-800 dark:text-amber-300' : 'text-stone-500 dark:text-stone-500'}`} />
                 <span className="text-xs sm:text-sm mt-0.5 leading-tight">{item.label}</span>
-                <span className="text-[11px] text-stone-500 leading-none">{item.regional}</span>
+                <span className="text-[11px] text-stone-500 dark:text-stone-500 leading-none">{item.regional}</span>
               </Link>
             );
           })}

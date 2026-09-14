@@ -22,8 +22,8 @@ export const SmritiXoraniGamePage: React.FC = () => {
       regionalTitle: 'সাংস্কৃতিক বস্তু চিনাক্তকৰণ (Motif Match)',
       description: 'Find beloved North Eastern cultural symbols among gentle choices. Muga silk, tea leaves, and Majuli masks.',
       cognitiveFocus: 'Visual Semantic Recognition',
-      color: 'border-amber-300 bg-gradient-to-br from-white to-amber-50/60',
-      iconBg: 'bg-amber-100 text-amber-800 border-amber-300',
+      color: 'border-amber-300 dark:border-amber-700 bg-gradient-to-br from-white dark:from-stone-900 to-amber-50/60 dark:to-amber-900/10',
+      iconBg: 'bg-amber-100 dark:bg-amber-900/40 text-amber-800 dark:text-amber-300 border-amber-300 dark:border-amber-700',
       icon: Brain,
       tag: 'Gentle Focus',
     },
@@ -33,8 +33,8 @@ export const SmritiXoraniGamePage: React.FC = () => {
       regionalTitle: 'পাত-সংযোগ (Card Pair Memory)',
       description: 'Flip traditional handwoven cards to reveal matching regional patterns. Gentle delayed visuospatial recall.',
       cognitiveFocus: 'Visuospatial Working Memory',
-      color: 'border-emerald-300 bg-gradient-to-br from-white to-emerald-50/50',
-      iconBg: 'bg-emerald-100 text-emerald-800 border-emerald-300',
+      color: 'border-emerald-300 dark:border-emerald-700 bg-gradient-to-br from-white dark:from-stone-900 to-emerald-50/50 dark:to-emerald-900/10',
+      iconBg: 'bg-emerald-100 dark:bg-emerald-900/40 text-emerald-800 dark:text-emerald-300 border-emerald-300 dark:border-emerald-700',
       icon: Layers,
       tag: 'Pair Match',
     },
@@ -44,8 +44,8 @@ export const SmritiXoraniGamePage: React.FC = () => {
       regionalTitle: 'বিহু ছন্দ (Melodic Sequence Memory)',
       description: 'Listen to traditional folk instruments (Dhol, Pepa, Jaapi) and repeat the gentle melody in sequence.',
       cognitiveFocus: 'Auditory-Visual Sequential Recall',
-      color: 'border-purple-300 bg-gradient-to-br from-white to-purple-50/50',
-      iconBg: 'bg-purple-100 text-purple-800 border-purple-300',
+      color: 'border-purple-300 dark:border-purple-700 bg-gradient-to-br from-white dark:from-stone-900 to-purple-50/50 dark:to-purple-900/10',
+      iconBg: 'bg-purple-100 dark:bg-purple-900/40 text-purple-800 dark:text-purple-300 border-purple-300 dark:border-purple-700',
       icon: Music,
       tag: 'Folk Rhythm',
     },
@@ -54,26 +54,26 @@ export const SmritiXoraniGamePage: React.FC = () => {
   return (
     <div className="space-y-6 animate-calm-fade-in max-w-4xl mx-auto">
       {/* Top Navigation & Greeting Header */}
-      <div className="bg-white rounded-3xl border border-warm-border p-6 shadow-warm">
+      <div className="bg-white dark:bg-stone-900 rounded-3xl border border-warm-border dark:border-stone-800 p-6 shadow-warm">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="flex items-center gap-3">
             <button
               onClick={() => navigate('/patient')}
               type="button"
-              className="w-11 h-11 rounded-2xl bg-stone-100 hover:bg-stone-200 flex items-center justify-center text-stone-700 transition-colors"
+              className="w-11 h-11 rounded-2xl bg-stone-100 dark:bg-stone-800 hover:bg-stone-200 dark:hover:bg-stone-700 flex items-center justify-center text-stone-700 dark:text-stone-300 transition-colors"
               title="Return Home"
             >
               <ArrowLeft className="w-6 h-6" />
             </button>
             <div>
-              <div className="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-amber-100 text-amber-900 text-xs font-bold mb-1">
-                <Sparkles className="w-3.5 h-3.5 text-amber-700" />
+              <div className="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-amber-100 dark:bg-amber-900/40 text-amber-900 dark:text-amber-300 text-xs font-bold mb-1">
+                <Sparkles className="w-3.5 h-3.5 text-amber-700 dark:text-amber-400" />
                 <span>সাংস্কৃতিক স্মৃতি সাধনা (Cognitive Memory Suite)</span>
               </div>
-              <h1 className="text-2xl sm:text-3xl font-black text-stone-900">
+              <h1 className="text-2xl sm:text-3xl font-black text-stone-900 dark:text-stone-100">
                 Smriti Xorani (স্মৃতি সোঁৱৰণি)
               </h1>
-              <p className="text-stone-600 text-sm sm:text-base mt-0.5 font-medium">
+              <p className="text-stone-600 dark:text-stone-400 text-sm sm:text-base mt-0.5 font-medium">
                 Zero-frustration, culturally grounded memory exercises for joy, calm, and focus.
               </p>
             </div>
@@ -128,28 +128,28 @@ export const SmritiXoraniGamePage: React.FC = () => {
                   <div className={`w-14 h-14 rounded-2xl border-2 flex items-center justify-center shadow-sm ${game.iconBg}`}>
                     <Icon className="w-7 h-7" />
                   </div>
-                  <span className="text-xs font-bold px-2.5 py-1 rounded-full bg-white/80 border border-stone-200 text-stone-700">
+                  <span className="text-xs font-bold px-2.5 py-1 rounded-full bg-white/80 dark:bg-stone-800/80 border border-stone-200 dark:border-stone-700 text-stone-700 dark:text-stone-300">
                     {game.tag}
                   </span>
                 </div>
 
                 <div>
-                  <h3 className="text-xl font-extrabold text-stone-900 leading-tight">
+                  <h3 className="text-xl font-extrabold text-stone-900 dark:text-stone-100 leading-tight">
                     {game.title}
                   </h3>
-                  <div className="text-xs font-bold text-amber-800 mt-1">
+                  <div className="text-xs font-bold text-amber-800 dark:text-amber-400 mt-1">
                     {game.regionalTitle}
                   </div>
                 </div>
 
-                <p className="text-stone-600 text-xs sm:text-sm leading-relaxed font-medium">
+                <p className="text-stone-600 dark:text-stone-400 text-xs sm:text-sm leading-relaxed font-medium">
                   {game.description}
                 </p>
               </div>
 
-              <div className="mt-6 pt-4 border-t border-stone-200/70 flex items-center justify-between text-xs font-bold text-stone-900">
+              <div className="mt-6 pt-4 border-t border-stone-200/70 dark:border-stone-700/60 flex items-center justify-between text-xs font-bold text-stone-900 dark:text-stone-100">
                 <span>Play This Game</span>
-                <ArrowRight className="w-4 h-4 text-amber-800 group-hover:translate-x-1 transition-transform" />
+                <ArrowRight className="w-4 h-4 text-amber-800 dark:text-amber-400 group-hover:translate-x-1 transition-transform" />
               </div>
             </Link>
           );
@@ -157,8 +157,8 @@ export const SmritiXoraniGamePage: React.FC = () => {
       </div>
 
       {/* Reassurance Footer */}
-      <div className="bg-white rounded-2xl border border-warm-border p-5 text-stone-600 text-sm flex items-center gap-3">
-        <Heart className="w-5 h-5 text-amber-600 shrink-0" />
+      <div className="bg-white dark:bg-stone-900 rounded-2xl border border-warm-border dark:border-stone-800 p-5 text-stone-600 dark:text-stone-400 text-sm flex items-center gap-3">
+        <Heart className="w-5 h-5 text-amber-600 dark:text-amber-400 shrink-0" />
         <span>
           All exercises are adaptive and zero-penalty. If you hesitate or make an error, the system will gently assist you without pressure.
         </span>

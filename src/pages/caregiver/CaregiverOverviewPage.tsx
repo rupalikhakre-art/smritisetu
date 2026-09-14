@@ -62,7 +62,7 @@ export const CaregiverOverviewPage: React.FC = () => {
 
   if (loading || !stability) {
     return (
-      <div className="py-12 text-center text-stone-500">
+      <div className="py-12 text-center text-stone-500 dark:text-stone-400">
         Loading caregiver telemetry data...
       </div>
     );
@@ -71,12 +71,12 @@ export const CaregiverOverviewPage: React.FC = () => {
   return (
     <div className="space-y-6 animate-calm-fade-in">
       {/* Top Banner & Control Bar */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white rounded-3xl border border-warm-border p-5 shadow-warm">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white dark:bg-stone-900 rounded-3xl border border-warm-border dark:border-stone-800 p-5 shadow-warm">
         <div>
-          <h2 className="text-xl sm:text-2xl font-black text-stone-900">
+          <h2 className="text-xl sm:text-2xl font-black text-stone-900 dark:text-stone-100">
             Caregiver & ASHA Telemetry Hub
           </h2>
-          <p className="text-xs sm:text-sm text-stone-500 mt-0.5">
+          <p className="text-xs sm:text-sm text-stone-500 dark:text-stone-400 mt-0.5">
             Real-time cognitive stability, routine completion, and gentle behavioral drift alerts.
           </p>
         </div>
@@ -85,7 +85,7 @@ export const CaregiverOverviewPage: React.FC = () => {
           <button
             onClick={handleManualSync}
             type="button"
-            className="px-3.5 py-2 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-700 text-xs font-bold flex items-center gap-1.5 transition-colors border border-stone-200"
+            className="px-3.5 py-2 rounded-xl bg-stone-100 dark:bg-stone-800 hover:bg-stone-200 dark:hover:bg-stone-700 text-stone-700 dark:text-stone-300 text-xs font-bold flex items-center gap-1.5 transition-colors border border-stone-200 dark:border-stone-700"
             title="Force synchronization check"
           >
             <RefreshCw className="w-3.5 h-3.5" />
@@ -96,7 +96,7 @@ export const CaregiverOverviewPage: React.FC = () => {
             onClick={handleResetData}
             disabled={resetting}
             type="button"
-            className="px-3.5 py-2 rounded-xl bg-stone-100 hover:bg-amber-100 text-stone-700 hover:text-amber-900 text-xs font-bold flex items-center gap-1.5 transition-colors border border-stone-200"
+            className="px-3.5 py-2 rounded-xl bg-stone-100 dark:bg-stone-800 hover:bg-amber-100 dark:hover:bg-amber-900/40 text-stone-700 dark:text-stone-300 hover:text-amber-900 dark:hover:text-amber-300 text-xs font-bold flex items-center gap-1.5 transition-colors border border-stone-200 dark:border-stone-700"
             title="Reset database to 7-day demo scenario"
           >
             <RotateCcw className="w-3.5 h-3.5" />
@@ -107,21 +107,21 @@ export const CaregiverOverviewPage: React.FC = () => {
 
       {/* UNRESOLVED BEHAVIORAL ALERTS BANNER (If Any) */}
       {unresolvedAlerts.length > 0 && (
-        <div className="bg-gradient-to-r from-amber-500/10 via-amber-500/5 to-transparent border-2 border-amber-400 rounded-3xl p-5 shadow-warm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div className="bg-gradient-to-r from-amber-500/10 via-amber-500/5 to-transparent border-2 border-amber-400 dark:border-amber-600 rounded-3xl p-5 shadow-warm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="flex items-center gap-3">
             <div className="w-12 h-12 rounded-2xl bg-amber-500 text-white flex items-center justify-center shrink-0 shadow-sm">
               <AlertTriangle className="w-6 h-6" />
             </div>
             <div>
               <div className="flex items-center gap-2">
-                <span className="font-extrabold text-stone-900 text-base sm:text-lg">
+                <span className="font-extrabold text-stone-900 dark:text-stone-100 text-base sm:text-lg">
                   {unresolvedAlerts[0].title}
                 </span>
-                <span className="px-2 py-0.5 rounded-full text-[11px] font-bold bg-amber-200 text-amber-900">
+                <span className="px-2 py-0.5 rounded-full text-[11px] font-bold bg-amber-200 dark:bg-amber-900/60 text-amber-900 dark:text-amber-300">
                   Observation Needed
                 </span>
               </div>
-              <p className="text-stone-600 text-xs sm:text-sm mt-0.5 line-clamp-1">
+              <p className="text-stone-600 dark:text-stone-400 text-xs sm:text-sm mt-0.5 line-clamp-1">
                 {unresolvedAlerts[0].description}
               </p>
             </div>
@@ -207,27 +207,27 @@ export const CaregiverOverviewPage: React.FC = () => {
       <TrendCharts summaries={summaries} />
 
       {/* Quick Caregiver Support Guide */}
-      <div className="bg-white rounded-3xl border border-warm-border p-6 shadow-warm">
+      <div className="bg-white dark:bg-stone-900 rounded-3xl border border-warm-border dark:border-stone-800 p-6 shadow-warm">
         <div className="flex items-center gap-2 mb-3">
-          <Sparkles className="w-5 h-5 text-amber-600" />
-          <h3 className="font-bold text-stone-900 text-lg">Recommended Caregiver Routine For Today</h3>
+          <Sparkles className="w-5 h-5 text-amber-600 dark:text-amber-400" />
+          <h3 className="font-bold text-stone-900 dark:text-stone-100 text-lg">Recommended Caregiver Routine For Today</h3>
         </div>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm">
-          <div className="p-4 rounded-2xl bg-amber-50/60 border border-amber-200/70">
-            <div className="font-bold text-amber-900 mb-1">Morning Orientation</div>
-            <p className="text-stone-600 text-xs leading-relaxed">
+          <div className="p-4 rounded-2xl bg-amber-50/60 dark:bg-amber-900/20 border border-amber-200/70 dark:border-amber-800/50">
+            <div className="font-bold text-amber-900 dark:text-amber-300 mb-1">Morning Orientation</div>
+            <p className="text-stone-600 dark:text-stone-400 text-xs leading-relaxed">
               Verify Ananya Devi has taken her ginger tea. The voice guidance was played at 08:15 AM.
             </p>
           </div>
-          <div className="p-4 rounded-2xl bg-emerald-50/60 border border-emerald-200/70">
-            <div className="font-bold text-emerald-900 mb-1">Afternoon Hydration</div>
-            <p className="text-stone-600 text-xs leading-relaxed">
+          <div className="p-4 rounded-2xl bg-emerald-50/60 dark:bg-emerald-900/20 border border-emerald-200/70 dark:border-emerald-800/50">
+            <div className="font-bold text-emerald-900 dark:text-emerald-300 mb-1">Afternoon Hydration</div>
+            <p className="text-stone-600 dark:text-stone-400 text-xs leading-relaxed">
               Water hydration logged at 01:40 PM. Maintain flask at her favorite reading table.
             </p>
           </div>
-          <div className="p-4 rounded-2xl bg-sky-50/60 border border-sky-200/70">
-            <div className="font-bold text-sky-900 mb-1">Evening Sundown Protocol</div>
-            <p className="text-stone-600 text-xs leading-relaxed">
+          <div className="p-4 rounded-2xl bg-sky-50/60 dark:bg-sky-900/20 border border-sky-200/70 dark:border-sky-800/50">
+            <div className="font-bold text-sky-900 dark:text-sky-300 mb-1">Evening Sundown Protocol</div>
+            <p className="text-stone-600 dark:text-stone-400 text-xs leading-relaxed">
               Turn on warm ambient lighting by 05:00 PM to counteract evening disorientation.
             </p>
           </div>

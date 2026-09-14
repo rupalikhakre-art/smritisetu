@@ -36,25 +36,25 @@ export const PatientDashboard: React.FC = () => {
   return (
     <div className="space-y-7 animate-calm-fade-in max-w-4xl mx-auto">
       {/* TOP REGIONAL WELCOME HERO CARD WITH BRAHMAPUTRA AMBIENT GRADIENT */}
-      <div className="relative overflow-hidden bg-gradient-to-br from-white via-amber-50/60 to-emerald-50/40 rounded-3xl border-2 border-amber-200/90 p-6 sm:p-8 shadow-warm">
+      <div className="relative overflow-hidden bg-gradient-to-br from-white dark:from-stone-900 via-amber-50/60 dark:via-amber-900/10 to-emerald-50/40 dark:to-emerald-900/10 rounded-3xl border-2 border-amber-200/90 dark:border-amber-800/60 p-6 sm:p-8 shadow-warm">
         {/* Subtle decorative river wave backdrop */}
-        <div className="absolute top-0 right-0 -mt-8 -mr-8 w-64 h-64 bg-amber-200/20 rounded-full blur-3xl pointer-events-none" />
-        <div className="absolute bottom-0 left-0 -mb-8 -ml-8 w-64 h-64 bg-emerald-200/20 rounded-full blur-3xl pointer-events-none" />
+        <div className="absolute top-0 right-0 -mt-8 -mr-8 w-64 h-64 bg-amber-200/20 dark:bg-amber-700/10 rounded-full blur-3xl pointer-events-none" />
+        <div className="absolute bottom-0 left-0 -mb-8 -ml-8 w-64 h-64 bg-emerald-200/20 dark:bg-emerald-700/10 rounded-full blur-3xl pointer-events-none" />
 
         {/* Date, Time & Weather Status Row */}
-        <div className="relative z-10 flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-5 border-b border-stone-200/80">
-          <div className="flex flex-wrap items-center gap-2.5 text-stone-700 text-xs sm:text-sm font-bold">
-            <div className="flex items-center gap-1.5 bg-white px-3 py-1 rounded-full border border-stone-200 shadow-sm">
-              <Calendar className="w-4 h-4 text-amber-700" />
+        <div className="relative z-10 flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-5 border-b border-stone-200/80 dark:border-stone-700/60">
+          <div className="flex flex-wrap items-center gap-2.5 text-stone-700 dark:text-stone-300 text-xs sm:text-sm font-bold">
+            <div className="flex items-center gap-1.5 bg-white dark:bg-stone-800 px-3 py-1 rounded-full border border-stone-200 dark:border-stone-700 shadow-sm">
+              <Calendar className="w-4 h-4 text-amber-700 dark:text-amber-400" />
               <span>{todayDateFormatted}</span>
             </div>
             {currentTime && (
-              <div className="flex items-center gap-1.5 bg-white px-3 py-1 rounded-full border border-stone-200 shadow-sm">
-                <Clock className="w-3.5 h-3.5 text-emerald-700" />
+              <div className="flex items-center gap-1.5 bg-white dark:bg-stone-800 px-3 py-1 rounded-full border border-stone-200 dark:border-stone-700 shadow-sm">
+                <Clock className="w-3.5 h-3.5 text-emerald-700 dark:text-emerald-400" />
                 <span className="font-mono">{currentTime}</span>
               </div>
             )}
-            <span className="text-amber-900 bg-amber-100/80 px-2.5 py-0.5 rounded-full text-xs font-semibold">
+            <span className="text-amber-900 dark:text-amber-300 bg-amber-100/80 dark:bg-amber-900/40 px-2.5 py-0.5 rounded-full text-xs font-semibold">
               শান্তিময় দিন (Peaceful Day)
             </span>
           </div>
@@ -65,15 +65,15 @@ export const PatientDashboard: React.FC = () => {
         {/* Big Heartfelt Regional Greeting */}
         <div className="relative z-10 pt-5 flex items-center justify-between gap-4">
           <div className="space-y-1.5">
-            <div className="inline-flex items-center gap-2 text-amber-800 text-sm md:text-base font-extrabold tracking-wide">
+            <div className="inline-flex items-center gap-2 text-amber-800 dark:text-amber-400 text-sm md:text-base font-extrabold tracking-wide">
               <span>নমস্কাৰ (Namaskar)</span>
               <span className="w-1.5 h-1.5 rounded-full bg-amber-600" />
-              <span className="text-stone-500 font-semibold">Assam Care Portal</span>
+              <span className="text-stone-500 dark:text-stone-400 font-semibold">Assam Care Portal</span>
             </div>
-            <h1 className="text-3xl sm:text-4xl md:text-5xl font-black text-stone-900 tracking-tight leading-tight">
+            <h1 className="text-3xl sm:text-4xl md:text-5xl font-black text-stone-900 dark:text-stone-100 tracking-tight leading-tight">
               Welcome, {patient?.name || 'Ananya Devi'}
             </h1>
-            <p className="text-stone-600 text-base sm:text-lg font-medium max-w-xl">
+            <p className="text-stone-600 dark:text-stone-400 text-base sm:text-lg font-medium max-w-xl">
               May your day be peaceful, calm, and filled with pleasant regional memories.
             </p>
           </div>
@@ -154,18 +154,18 @@ export const PatientDashboard: React.FC = () => {
       </section>
 
       {/* DAILY ROUTINE SECTION */}
-      <section aria-label="Today's Care Routine" className="bg-white rounded-3xl border-2 border-warm-border p-6 sm:p-7 shadow-warm">
-        <div className="flex items-center justify-between mb-4 pb-3 border-b border-stone-100">
+      <section aria-label="Today's Care Routine" className="bg-white dark:bg-stone-900 rounded-3xl border-2 border-warm-border dark:border-stone-800 p-6 sm:p-7 shadow-warm">
+        <div className="flex items-center justify-between mb-4 pb-3 border-b border-stone-100 dark:border-stone-800">
           <div>
-            <div className="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-800 uppercase tracking-wider mb-0.5">
+            <div className="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-800 dark:text-emerald-400 uppercase tracking-wider mb-0.5">
               <span>দৈনন্দিন পৰিচৰ্যা</span>
             </div>
-            <h2 className="text-xl sm:text-2xl font-black text-stone-900">Today's Daily Care</h2>
-            <p className="text-stone-500 text-xs sm:text-sm mt-0.5">Tap each card after having your tea or medication</p>
+            <h2 className="text-xl sm:text-2xl font-black text-stone-900 dark:text-stone-100">Today's Daily Care</h2>
+            <p className="text-stone-500 dark:text-stone-400 text-xs sm:text-sm mt-0.5">Tap each card after having your tea or medication</p>
           </div>
           <Link
             to="/patient/routine"
-            className="px-3.5 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-900 text-xs sm:text-sm font-bold flex items-center gap-1.5 transition-colors border border-amber-200 shadow-sm"
+            className="px-3.5 py-2 rounded-xl bg-amber-50 dark:bg-amber-900/30 hover:bg-amber-100 dark:hover:bg-amber-900/50 text-amber-900 dark:text-amber-300 text-xs sm:text-sm font-bold flex items-center gap-1.5 transition-colors border border-amber-200 dark:border-amber-800 shadow-sm"
           >
             <span>View All (5)</span>
             <ArrowRight className="w-4 h-4" />
@@ -179,17 +179,17 @@ export const PatientDashboard: React.FC = () => {
       <section aria-label="Emergency and Family Connect">
         <Link
           to="/patient/contact"
-          className="touch-target-lg w-full bg-gradient-to-r from-stone-100 via-white to-emerald-50/60 hover:to-emerald-100/60 border-2 border-stone-300 hover:border-emerald-500 rounded-3xl p-5 flex items-center justify-between text-stone-800 transition-all shadow-sm group"
+          className="touch-target-lg w-full bg-gradient-to-r from-stone-100 dark:from-stone-900 via-white dark:via-stone-900 to-emerald-50/60 dark:to-emerald-900/10 hover:to-emerald-100/60 dark:hover:to-emerald-900/20 border-2 border-stone-300 dark:border-stone-700 hover:border-emerald-500 dark:hover:border-emerald-600 rounded-3xl p-5 flex items-center justify-between text-stone-800 dark:text-stone-200 transition-all shadow-sm group"
         >
           <div className="flex items-center gap-4">
-            <div className="w-14 h-14 rounded-2xl bg-emerald-100 text-emerald-800 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform border border-emerald-300">
-              <PhoneCall className="w-7 h-7 text-emerald-800" />
+            <div className="w-14 h-14 rounded-2xl bg-emerald-100 dark:bg-emerald-900/40 text-emerald-800 dark:text-emerald-300 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform border border-emerald-300 dark:border-emerald-700">
+              <PhoneCall className="w-7 h-7 text-emerald-800 dark:text-emerald-400" />
             </div>
             <div>
-              <div className="font-extrabold text-base sm:text-lg text-stone-900">
+              <div className="font-extrabold text-base sm:text-lg text-stone-900 dark:text-stone-100">
                 Call Son Bikram or ASHA Worker Junmoni
               </div>
-              <div className="text-xs sm:text-sm text-stone-600 font-medium mt-0.5">
+              <div className="text-xs sm:text-sm text-stone-600 dark:text-stone-400 font-medium mt-0.5">
                 পৰিয়ালৰ সদস্য বা স্বাস্থ্যকৰ্মীক ফোন কৰক • Instant Connect
               </div>
             </div>
