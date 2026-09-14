@@ -3,6 +3,17 @@
 @tailwind utilities;
 
 @layer base {
+  /* Smooth transitions for dark mode toggle */
+  *, *::before, *::after {
+    transition-property: background-color, border-color, color, fill, stroke;
+    transition-duration: 200ms;
+    transition-timing-function: ease;
+  }
+  /* Override for elements that have their own explicit transitions */
+  .no-theme-transition, .no-theme-transition * {
+    transition: none !important;
+  }
+
   body {
     font-family: 'Plus Jakarta Sans', 'Noto Sans Bengali', system-ui, -apple-system, sans-serif;
     color: #1C1917;
@@ -15,17 +26,25 @@
     background-attachment: fixed;
   }
 
+  /* Dark mode body overrides */
+  .dark body {
+    color: #F5F0E8;
+    background-color: #1A1814;
+    background-image: radial-gradient(rgba(245, 158, 11, 0.12) 0.5px, transparent 0.5px), radial-gradient(rgba(245, 158, 11, 0.12) 0.5px, #1A1814 0.5px);
+  }
+
   /* Large legible headings */
   h1 {
-    @apply text-2xl md:text-3xl font-extrabold tracking-tight text-stone-900;
+    @apply text-2xl md:text-3xl font-extrabold tracking-tight text-stone-900 dark:text-stone-100;
   }
   h2 {
-    @apply text-xl md:text-2xl font-bold text-stone-900;
+    @apply text-xl md:text-2xl font-bold text-stone-900 dark:text-stone-100;
   }
   h3 {
-    @apply text-lg md:text-xl font-semibold text-stone-900;
+    @apply text-lg md:text-xl font-semibold text-stone-900 dark:text-stone-100;
   }
 }
+
 
 /* Custom gentle transitions and animations for zero-frustration UX */
 @keyframes gentle-pulse {
