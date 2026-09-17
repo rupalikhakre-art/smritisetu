@@ -1,5 +1,6 @@
 /** @type {import('tailwindcss').Config} */
 export default {
+  darkMode: 'class',
   content: [
     "./index.html",
     "./src/**/*.{js,ts,jsx,tsx}",
@@ -13,6 +14,11 @@ export default {
           card: '#F5F2EB',
           border: '#E8E3D9',
           muted: '#78716C',
+          'dark-bg': '#1C1917',
+          'dark-surface': '#292524',
+          'dark-card': '#292524',
+          'dark-border': '#44403C',
+          'dark-muted': '#A8A29E',
         },
         stone: {
           950: '#1C1917',

@@ -88,24 +88,24 @@ export const PatientProfilePage: React.FC = () => {
   return (
     <div className="space-y-7 animate-calm-fade-in max-w-5xl mx-auto">
       {/* Patient Profile Card */}
-      <div className="bg-white rounded-3xl border-2 border-warm-border p-6 sm:p-8 shadow-warm">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-stone-200/80">
+      <div className="bg-white dark:bg-stone-900 rounded-3xl border-2 border-warm-border dark:border-stone-800 p-6 sm:p-8 shadow-warm">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-stone-200/80 dark:border-stone-700/60">
           <div className="flex items-center gap-4">
             <div className="w-18 h-18 sm:w-20 sm:h-20 rounded-3xl bg-gradient-to-br from-amber-400 to-amber-600 border-2 border-amber-300 flex items-center justify-center text-white text-2xl sm:text-3xl font-black shadow-md shrink-0">
               AD
             </div>
             <div>
               <div className="flex flex-wrap items-center gap-2.5">
-                <h1 className="text-2xl sm:text-3xl font-black text-stone-900">{DEMO_PATIENT.name}</h1>
-                <span className="text-xl font-bold text-amber-800">({DEMO_PATIENT.regionalName})</span>
+                <h1 className="text-2xl sm:text-3xl font-black text-stone-900 dark:text-stone-100">{DEMO_PATIENT.name}</h1>
+                <span className="text-xl font-bold text-amber-800 dark:text-amber-400">({DEMO_PATIENT.regionalName})</span>
               </div>
-              <p className="text-xs sm:text-sm text-stone-500 mt-1 font-medium">
+              <p className="text-xs sm:text-sm text-stone-500 dark:text-stone-400 mt-1 font-medium">
                 Registered Beneficiary • Smriti Setu North East Cognitive Support Program
               </p>
             </div>
           </div>
 
-          <span className="px-4 py-1.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-900 border border-emerald-300 self-start sm:self-auto shadow-sm">
+          <span className="px-4 py-1.5 rounded-full text-xs font-bold bg-emerald-100 dark:bg-emerald-900/40 text-emerald-900 dark:text-emerald-300 border border-emerald-300 dark:border-emerald-700 self-start sm:self-auto shadow-sm">
             🟢 Active Home Care
           </span>
         </div>
@@ -113,51 +113,51 @@ export const PatientProfilePage: React.FC = () => {
         {/* Profile Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 pt-6 text-sm">
           <div className="space-y-1">
-            <span className="text-xs font-extrabold text-stone-400 uppercase tracking-wider block">Age & Gender</span>
-            <div className="font-bold text-stone-900 text-base">{DEMO_PATIENT.age} Years • Female</div>
+            <span className="text-xs font-extrabold text-stone-400 dark:text-stone-500 uppercase tracking-wider block">Age & Gender</span>
+            <div className="font-bold text-stone-900 dark:text-stone-100 text-base">{DEMO_PATIENT.age} Years • Female</div>
           </div>
 
           <div className="space-y-1">
-            <span className="text-xs font-extrabold text-stone-400 uppercase tracking-wider block">Primary Language</span>
-            <div className="font-bold text-stone-900 text-base">Assamese (অসমীয়া) / English</div>
+            <span className="text-xs font-extrabold text-stone-400 dark:text-stone-500 uppercase tracking-wider block">Primary Language</span>
+            <div className="font-bold text-stone-900 dark:text-stone-100 text-base">Assamese (অসমীয়া) / English</div>
           </div>
 
           <div className="space-y-1">
-            <span className="text-xs font-extrabold text-stone-400 uppercase tracking-wider block">Residential Location</span>
-            <div className="font-bold text-stone-900 text-base flex items-center gap-1.5">
-              <MapPin className="w-4 h-4 text-amber-700 shrink-0" />
+            <span className="text-xs font-extrabold text-stone-400 dark:text-stone-500 uppercase tracking-wider block">Residential Location</span>
+            <div className="font-bold text-stone-900 dark:text-stone-100 text-base flex items-center gap-1.5">
+              <MapPin className="w-4 h-4 text-amber-700 dark:text-amber-400 shrink-0" />
               <span>{DEMO_PATIENT.location}</span>
             </div>
           </div>
 
           <div className="space-y-1">
-            <span className="text-xs font-extrabold text-stone-400 uppercase tracking-wider block">Linked PHC Center</span>
-            <div className="font-bold text-stone-900 text-base flex items-center gap-1.5">
-              <Building className="w-4 h-4 text-sky-700 shrink-0" />
+            <span className="text-xs font-extrabold text-stone-400 dark:text-stone-500 uppercase tracking-wider block">Linked PHC Center</span>
+            <div className="font-bold text-stone-900 dark:text-stone-100 text-base flex items-center gap-1.5">
+              <Building className="w-4 h-4 text-sky-700 dark:text-sky-400 shrink-0" />
               <span>{DEMO_PATIENT.phcCenter}</span>
             </div>
           </div>
 
           <div className="space-y-1">
-            <span className="text-xs font-extrabold text-stone-400 uppercase tracking-wider block">Family Caregiver</span>
-            <div className="font-bold text-stone-900 text-base flex items-center gap-1.5">
-              <User className="w-4 h-4 text-amber-700 shrink-0" />
+            <span className="text-xs font-extrabold text-stone-400 dark:text-stone-500 uppercase tracking-wider block">Family Caregiver</span>
+            <div className="font-bold text-stone-900 dark:text-stone-100 text-base flex items-center gap-1.5">
+              <User className="w-4 h-4 text-amber-700 dark:text-amber-400 shrink-0" />
               <span>{DEMO_PATIENT.caregiverName}</span>
             </div>
           </div>
 
           <div className="space-y-1">
-            <span className="text-xs font-extrabold text-stone-400 uppercase tracking-wider block">Designated ASHA Worker</span>
-            <div className="font-bold text-stone-900 text-base flex items-center gap-1.5">
-              <HeartHandshake className="w-4 h-4 text-emerald-700 shrink-0" />
+            <span className="text-xs font-extrabold text-stone-400 dark:text-stone-500 uppercase tracking-wider block">Designated ASHA Worker</span>
+            <div className="font-bold text-stone-900 dark:text-stone-100 text-base flex items-center gap-1.5">
+              <HeartHandshake className="w-4 h-4 text-emerald-700 dark:text-emerald-400 shrink-0" />
               <span>{DEMO_PATIENT.ashaWorkerName} (ID: {DEMO_PATIENT.ashaWorkerId})</span>
             </div>
           </div>
         </div>
 
-        <div className="mt-6 pt-6 border-t border-stone-200/80 bg-stone-50/80 p-4 sm:p-5 rounded-2xl border border-stone-200">
-          <span className="text-xs font-black text-stone-600 uppercase tracking-wider block mb-1">Caregiver Clinical Observation Notes</span>
-          <p className="text-sm text-stone-700 leading-relaxed font-medium">
+        <div className="mt-6 pt-6 border-t border-stone-200/80 dark:border-stone-700/60 bg-stone-50/80 dark:bg-stone-800/60 p-4 sm:p-5 rounded-2xl border border-stone-200 dark:border-stone-700">
+          <span className="text-xs font-black text-stone-600 dark:text-stone-400 uppercase tracking-wider block mb-1">Caregiver Clinical Observation Notes</span>
+          <p className="text-sm text-stone-700 dark:text-stone-300 leading-relaxed font-medium">
             {DEMO_PATIENT.notes}
           </p>
         </div>
@@ -218,14 +218,14 @@ export const PatientProfilePage: React.FC = () => {
       </div>
 
       {/* ABDM FHIR INTEGRATION INTERFACE STUB */}
-      <div className="bg-white rounded-3xl border-2 border-warm-border p-6 sm:p-7 shadow-warm space-y-4">
+      <div className="bg-white dark:bg-stone-900 rounded-3xl border-2 border-warm-border dark:border-stone-800 p-6 sm:p-7 shadow-warm space-y-4">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
-            <div className="flex items-center gap-2 text-stone-900 font-black text-lg">
-              <FileCode2 className="w-5 h-5 text-sky-700" />
+            <div className="flex items-center gap-2 text-stone-900 dark:text-stone-100 font-black text-lg">
+              <FileCode2 className="w-5 h-5 text-sky-700 dark:text-sky-400" />
               <span>ABDM FHIR R4 Interoperability Specification</span>
             </div>
-            <p className="text-xs sm:text-sm text-stone-500 font-medium mt-0.5">
+            <p className="text-xs sm:text-sm text-stone-500 dark:text-stone-400 font-medium mt-0.5">
               FHIR-compliant patient profile schema designed for national sandbox telemetry export.
             </p>
           </div>
@@ -234,7 +234,7 @@ export const PatientProfilePage: React.FC = () => {
             <button
               onClick={() => setShowFhir(!showFhir)}
               type="button"
-              className="px-4 py-2 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-800 text-xs font-bold transition-colors border border-stone-200 shadow-sm"
+              className="px-4 py-2 rounded-xl bg-stone-100 dark:bg-stone-800 hover:bg-stone-200 dark:hover:bg-stone-700 text-stone-800 dark:text-stone-200 text-xs font-bold transition-colors border border-stone-200 dark:border-stone-700 shadow-sm"
             >
               {showFhir ? 'Hide Schema' : 'View FHIR Schema'}
             </button>
