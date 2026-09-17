@@ -1,6 +1,6 @@
 import React from 'react';
 import { Outlet, Link, useLocation } from 'react-router-dom';
-import { LayoutDashboard, TrendingUp, Bell, UserCircle2, Building2 } from 'lucide-react';
+import { LayoutDashboard, TrendingUp, Bell, UserCircle2, Building2, Navigation } from 'lucide-react';
 import { DEMO_PATIENT } from '../data/seedData';
 
 export const CaregiverLayout: React.FC = () => {
@@ -11,6 +11,7 @@ export const CaregiverLayout: React.FC = () => {
     { to: '/caregiver/analytics', label: 'Cognitive Analytics', icon: TrendingUp },
     { to: '/caregiver/alerts', label: 'Behavioral Alerts', icon: Bell },
     { to: `/caregiver/patient/${DEMO_PATIENT.id}`, label: 'Patient & ABHA Info', icon: UserCircle2 },
+    { to: '/caregiver/guide-patient', label: 'Guide Patient', icon: Navigation },
   ];
 
   return (

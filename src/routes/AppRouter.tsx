@@ -20,6 +20,7 @@ import { CaregiverOverviewPage } from '../pages/caregiver/CaregiverOverviewPage'
 import { AnalyticsPage } from '../pages/caregiver/AnalyticsPage';
 import { AlertsPage } from '../pages/caregiver/AlertsPage';
 import { PatientProfilePage } from '../pages/caregiver/PatientProfilePage';
+import { GuidePatientPage } from '../pages/caregiver/GuidePatientPage';
 
 export const AppRouter: React.FC = () => {
   return (
@@ -50,6 +51,7 @@ export const AppRouter: React.FC = () => {
           <Route path="analytics" element={<AnalyticsPage />} />
           <Route path="alerts" element={<AlertsPage />} />
           <Route path="patient/:id" element={<PatientProfilePage />} />
+          <Route path="guide-patient" element={<GuidePatientPage />} />
         </Route>
 
         {/* CATCH ALL */}

@@ -126,3 +126,40 @@
 .rotate-y-180 {
   transform: rotateY(180deg);
 }
+
+/* Guidance highlight pulse for patient tab navigation */
+@keyframes guidance-pulse {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.7), 0 0 12px rgba(245, 158, 11, 0.3);
+    transform: scale(1);
+  }
+  50% {
+    box-shadow: 0 0 0 8px rgba(245, 158, 11, 0), 0 0 24px rgba(245, 158, 11, 0.15);
+    transform: scale(1.04);
+  }
+}
+
+.guidance-highlight {
+  animation: guidance-pulse 1.8s infinite ease-in-out;
+  background: linear-gradient(135deg, rgba(245, 158, 11, 0.18) 0%, rgba(217, 119, 6, 0.12) 100%) !important;
+  border-color: #F59E0B !important;
+  position: relative;
+}
+
+.guidance-highlight::after {
+  content: '👆 Tap Here';
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: linear-gradient(135deg, #D97706, #B45309);
+  color: white;
+  font-size: 10px;
+  font-weight: 800;
+  padding: 2px 10px;
+  border-radius: 999px;
+  white-space: nowrap;
+  box-shadow: 0 2px 8px rgba(217, 119, 6, 0.4);
+  z-index: 50;
+  letter-spacing: 0.02em;
+}

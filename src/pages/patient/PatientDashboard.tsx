@@ -5,6 +5,7 @@ import { WeatherPill } from '../../components/patient/WeatherPill';
 import { RoutineChecklist } from '../../components/patient/RoutineChecklist';
 import { storageRepo } from '../../services/storage/storageRepository';
 import { Patient } from '../../types/patient';
+import { CommunityPanel } from '../../components/patient/CommunityPanel';
 import { Sparkles, ArrowRight, Brain, PhoneCall, Calendar, Clock, Layers, Music } from 'lucide-react';
 
 export const PatientDashboard: React.FC = () => {
@@ -174,6 +175,9 @@ export const PatientDashboard: React.FC = () => {
 
         <RoutineChecklist maxItems={3} />
       </section>
+
+      {/* COMMUNITY PANEL — Fellow members on their care journey */}
+      <CommunityPanel />
 
       {/* QUICK EMERGENCY / CAREGIVER CALL BUTTON */}
       <section aria-label="Emergency and Family Connect">

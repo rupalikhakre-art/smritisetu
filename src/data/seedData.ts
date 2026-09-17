@@ -216,3 +216,84 @@ export const DEMO_ALERTS: BehavioralAlert[] = [
     resolved: true,
   },
 ];
+
+export interface CommunityMember {
+  id: string;
+  name: string;
+  regionalName: string;
+  initials: string;
+  location: string;
+  currentActivity: string;
+  activityIcon: string; // emoji
+  isActive: boolean;
+  avatarColor: string; // tailwind gradient classes
+}
+
+export const DEMO_COMMUNITY_MEMBERS: CommunityMember[] = [
+  {
+    id: 'cm-1',
+    name: 'Hemanta Bora',
+    regionalName: 'হেমন্ত বৰা',
+    initials: 'HB',
+    location: 'Silpukhuri, Guwahati',
+    currentActivity: 'Having Ginger Tea',
+    activityIcon: '☕',
+    isActive: true,
+    avatarColor: 'from-emerald-400 to-emerald-600',
+  },
+  {
+    id: 'cm-2',
+    name: 'Padmini Kalita',
+    regionalName: 'পদ্মিনী কলিতা',
+    initials: 'PK',
+    location: 'Uzanbazar, Guwahati',
+    currentActivity: 'Playing Smriti Xorani',
+    activityIcon: '🧠',
+    isActive: true,
+    avatarColor: 'from-purple-400 to-purple-600',
+  },
+  {
+    id: 'cm-3',
+    name: 'Ratul Hazarika',
+    regionalName: 'ৰাতুল হাজৰিকা',
+    initials: 'RH',
+    location: 'Paltan Bazaar, Guwahati',
+    currentActivity: 'Taking Medication',
+    activityIcon: '💊',
+    isActive: true,
+    avatarColor: 'from-sky-400 to-sky-600',
+  },
+  {
+    id: 'cm-4',
+    name: 'Jyotirmoyee Das',
+    regionalName: 'জ্যোতিৰ্ময়ী দাস',
+    initials: 'JD',
+    location: 'Chandmari, Guwahati',
+    currentActivity: 'Evening Walk',
+    activityIcon: '🚶‍♀️',
+    isActive: false,
+    avatarColor: 'from-amber-400 to-amber-600',
+  },
+  {
+    id: 'cm-5',
+    name: 'Mohan Saikia',
+    regionalName: 'মোহন শইকীয়া',
+    initials: 'MS',
+    location: 'Dispur, Guwahati',
+    currentActivity: 'Listening to Bihu Songs',
+    activityIcon: '🎵',
+    isActive: true,
+    avatarColor: 'from-rose-400 to-rose-600',
+  },
+  {
+    id: 'cm-6',
+    name: 'Bina Goswami',
+    regionalName: 'বিনা গোস্বামী',
+    initials: 'BG',
+    location: 'Panbazar, Guwahati',
+    currentActivity: 'Hydration Reminder',
+    activityIcon: '💧',
+    isActive: false,
+    avatarColor: 'from-teal-400 to-teal-600',
+  },
+];
