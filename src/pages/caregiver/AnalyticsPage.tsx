@@ -4,12 +4,13 @@ import { TrendCharts } from '../../components/caregiver/TrendCharts';
 import { storageRepo } from '../../services/storage/storageRepository';
 import { GameSession } from '../../types/game';
 import { DailyTelemetrySummary, CognitiveStabilityScore } from '../../types/telemetry';
-import { Calculator, Clock, HelpCircle, FileText, CheckCircle, HeartHandshake } from 'lucide-react';
+import { AdaptiveCognitiveStabilityScore } from '../../engine/scoring/adaptiveCognitiveScorer';
+import { Calculator, Clock, HelpCircle, FileText, CheckCircle, HeartHandshake, Brain } from 'lucide-react';
 
 export const AnalyticsPage: React.FC = () => {
   const [sessions, setSessions] = useState<GameSession[]>([]);
   const [summaries, setSummaries] = useState<DailyTelemetrySummary[]>([]);
-  const [stability, setStability] = useState<CognitiveStabilityScore | null>(null);
+  const [stability, setStability] = useState<(CognitiveStabilityScore & Partial<AdaptiveCognitiveStabilityScore>) | null>(null);
 
   useEffect(() => {
     storageRepo.getGameSessions().then(setSessions);
@@ -23,19 +24,36 @@ export const AnalyticsPage: React.FC = () => {
       <div className="bg-white dark:bg-stone-900 rounded-3xl border border-warm-border dark:border-stone-800 p-6 shadow-warm">
         <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-amber-800 dark:text-amber-400 mb-1">
           <Calculator className="w-4 h-4" />
-          <span>Transparent Mathematical Formulation</span>
+          <span>Adaptive ML Scoring — Personalised to This Patient</span>
         </div>
         <h1 className="text-2xl font-black text-stone-900 dark:text-stone-100">
           Cognitive Stability Index Explainability
         </h1>
         <p className="text-stone-600 dark:text-stone-400 text-sm mt-1 max-w-3xl leading-relaxed">
-          Smriti Setu does not use opaque black-box AI for health assessments. The Cognitive Stability Score (0–100) is deterministically computed from four explainable interaction dimensions over a 7-day rolling window:
+          The Cognitive Stability Score (0–100) uses adaptive ML weights learned from this patient's own longitudinal data (Pearson correlation). Weights update automatically after 7+ days of gameplay history.
         </p>
 
-        {/* Formula breakdown cards */}
+        {/* ML weight badge */}
+        {stability?.personalizedWeights && stability.personalizedWeights.dataPointsUsed >= 7 ? (
+          <div className="mt-3 inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-emerald-100 dark:bg-emerald-900/40 border border-emerald-300 dark:border-emerald-700 text-emerald-900 dark:text-emerald-300 text-xs font-bold">
+            <Brain className="w-3.5 h-3.5" />
+            Personalised weights active — learned from {stability.personalizedWeights.dataPointsUsed} days of data
+          </div>
+        ) : (
+          <div className="mt-3 inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-amber-100 dark:bg-amber-900/40 border border-amber-300 dark:border-amber-700 text-amber-900 dark:text-amber-300 text-xs font-bold">
+            <Brain className="w-3.5 h-3.5" />
+            Using default weights — personalisation activates after 7 days of data ({stability?.personalizedWeights?.dataPointsUsed ?? 0} collected)
+          </div>
+        )}
+
+        {/* Formula breakdown cards — weights now live from ML engine */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-5">
           <div className="bg-stone-50 dark:bg-stone-800 p-4 rounded-2xl border border-stone-200 dark:border-stone-700">
-            <div className="text-xs font-bold text-amber-800 dark:text-amber-400">35% Weight</div>
+            <div className="text-xs font-bold text-amber-800 dark:text-amber-400">
+              {stability?.personalizedWeights
+                ? `${Math.round(stability.personalizedWeights.accuracy * 100)}% Weight (ML)`
+                : '35% Weight (Default)'}
+            </div>
             <div className="font-extrabold text-stone-900 dark:text-stone-100 text-lg mt-0.5">Accuracy</div>
             <p className="text-xs text-stone-500 dark:text-stone-400 mt-1">
               Percentage of first-choice correct cultural card taps without assistance.
@@ -46,10 +64,14 @@ export const AnalyticsPage: React.FC = () => {
           </div>
 
           <div className="bg-stone-50 dark:bg-stone-800 p-4 rounded-2xl border border-stone-200 dark:border-stone-700">
-            <div className="text-xs font-bold text-sky-800 dark:text-sky-400">30% Weight</div>
+            <div className="text-xs font-bold text-sky-800 dark:text-sky-400">
+              {stability?.personalizedWeights
+                ? `${Math.round(stability.personalizedWeights.speedConsistency * 100)}% Weight (ML)`
+                : '30% Weight (Default)'}
+            </div>
             <div className="font-extrabold text-stone-900 dark:text-stone-100 text-lg mt-0.5">Speed Consistency</div>
             <p className="text-xs text-stone-500 dark:text-stone-400 mt-1">
-              Consistency around baseline response latency (optimal 2.2s - 4.5s).
+              Consistency around baseline response latency (optimal 2.2s – 4.5s).
             </p>
             <div className="mt-2 text-xs font-mono font-bold text-stone-700 dark:text-stone-300 bg-white dark:bg-stone-900 p-1.5 rounded border border-stone-200 dark:border-stone-700">
               Score: {stability?.breakdown.speedConsistencyScore ?? 80}/100
@@ -57,7 +79,11 @@ export const AnalyticsPage: React.FC = () => {
           </div>
 
           <div className="bg-stone-50 dark:bg-stone-800 p-4 rounded-2xl border border-stone-200 dark:border-stone-700">
-            <div className="text-xs font-bold text-purple-800 dark:text-purple-400">20% Weight</div>
+            <div className="text-xs font-bold text-purple-800 dark:text-purple-400">
+              {stability?.personalizedWeights
+                ? `${Math.round(stability.personalizedWeights.hesitationIndex * 100)}% Weight (ML)`
+                : '20% Weight (Default)'}
+            </div>
             <div className="font-extrabold text-stone-900 dark:text-stone-100 text-lg mt-0.5">Hesitation Index</div>
             <p className="text-xs text-stone-500 dark:text-stone-400 mt-1">
               Inverted frequency of prolonged pauses (&gt;4.5s) or option toggles.
@@ -68,7 +94,11 @@ export const AnalyticsPage: React.FC = () => {
           </div>
 
           <div className="bg-stone-50 dark:bg-stone-800 p-4 rounded-2xl border border-stone-200 dark:border-stone-700">
-            <div className="text-xs font-bold text-emerald-800 dark:text-emerald-400">15% Weight</div>
+            <div className="text-xs font-bold text-emerald-800 dark:text-emerald-400">
+              {stability?.personalizedWeights
+                ? `${Math.round(stability.personalizedWeights.routineAdherence * 100)}% Weight (ML)`
+                : '15% Weight (Default)'}
+            </div>
             <div className="font-extrabold text-stone-900 dark:text-stone-100 text-lg mt-0.5">Routine Adherence</div>
             <p className="text-xs text-stone-500 dark:text-stone-400 mt-1">
               Confirmed completion of daily hydration, tea, and medication routines.

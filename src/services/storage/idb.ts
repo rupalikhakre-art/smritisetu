@@ -3,7 +3,7 @@
  * Operates completely offline without external server dependencies.
  */
 const DB_NAME = 'SmritiSetu_DB';
-const DB_VERSION = 1;
+const DB_VERSION = 2;
 
 export class IndexedDBClient {
   private dbPromise: Promise<IDBDatabase> | null = null;
@@ -65,6 +65,13 @@ export class IndexedDBClient {
         // 7. Daily Telemetry summaries
         if (!db.objectStoreNames.contains('summaries')) {
           db.createObjectStore('summaries', { keyPath: 'date' });
+        }
+
+        // 8. AI Model State — persists Q-table, patient baselines, voice model state
+        if (!db.objectStoreNames.contains('ai_model_state')) {
+          const aiStore = db.createObjectStore('ai_model_state', { keyPath: 'id' });
+          aiStore.createIndex('type', 'type', { unique: false });
+          aiStore.createIndex('updatedAt', 'updatedAt', { unique: false });
         }
       };
 

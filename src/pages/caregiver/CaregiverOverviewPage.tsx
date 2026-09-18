@@ -7,6 +7,7 @@ import { storageRepo } from '../../services/storage/storageRepository';
 import { syncService } from '../../services/sync/syncService';
 import { CognitiveStabilityScore, DailyTelemetrySummary } from '../../types/telemetry';
 import { BehavioralAlert } from '../../types/alerts';
+import { AdaptiveCognitiveStabilityScore } from '../../engine/scoring/adaptiveCognitiveScorer';
 import {
   Target,
   Timer,
@@ -17,10 +18,13 @@ import {
   RefreshCw,
   RotateCcw,
   Sparkles,
+  TrendingUp,
+  TrendingDown,
+  Minus,
 } from 'lucide-react';
 
 export const CaregiverOverviewPage: React.FC = () => {
-  const [stability, setStability] = useState<CognitiveStabilityScore | null>(null);
+  const [stability, setStability] = useState<(CognitiveStabilityScore & Partial<AdaptiveCognitiveStabilityScore>) | null>(null);
   const [summaries, setSummaries] = useState<DailyTelemetrySummary[]>([]);
   const [alerts, setAlerts] = useState<BehavioralAlert[]>([]);
   const [loading, setLoading] = useState(true);
@@ -139,12 +143,53 @@ export const CaregiverOverviewPage: React.FC = () => {
 
       {/* PRIMARY METRIC SECTION: GAUGE & 4 SUB-METRICS */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        {/* Circular Stability Gauge */}
-        <div className="lg:col-span-1">
+        {/* Circular Stability Gauge + AI Trend Badge */}
+        <div className="lg:col-span-1 flex flex-col gap-3">
           <StabilityGauge
             score={stability.overallScore}
             previousScore={stability.previousScore}
           />
+
+          {/* Gap 2: AI Trend Classification Badge — was invisible, now shown */}
+          {stability.trendClassification && (
+            <div className={`rounded-2xl border-2 p-4 flex items-start gap-3 ${
+              stability.trendClassification === 'improving'
+                ? 'bg-emerald-50 dark:bg-emerald-900/20 border-emerald-400 dark:border-emerald-600'
+                : stability.trendClassification === 'attention_needed'
+                ? 'bg-red-50 dark:bg-red-900/20 border-red-400 dark:border-red-600'
+                : 'bg-amber-50 dark:bg-amber-900/20 border-amber-300 dark:border-amber-700'
+            }`}>
+              <div className={`w-9 h-9 rounded-xl flex items-center justify-center shrink-0 ${
+                stability.trendClassification === 'improving'
+                  ? 'bg-emerald-500 text-white'
+                  : stability.trendClassification === 'attention_needed'
+                  ? 'bg-red-500 text-white'
+                  : 'bg-amber-500 text-white'
+              }`}>
+                {stability.trendClassification === 'improving'
+                  ? <TrendingUp className="w-5 h-5" />
+                  : stability.trendClassification === 'attention_needed'
+                  ? <TrendingDown className="w-5 h-5" />
+                  : <Minus className="w-5 h-5" />}
+              </div>
+              <div>
+                <div className={`font-extrabold text-sm capitalize ${
+                  stability.trendClassification === 'improving'
+                    ? 'text-emerald-900 dark:text-emerald-300'
+                    : stability.trendClassification === 'attention_needed'
+                    ? 'text-red-900 dark:text-red-300'
+                    : 'text-amber-900 dark:text-amber-300'
+                }`}>
+                  AI Trend: {stability.trendClassification.replace('_', ' ')}
+                </div>
+                <div className="text-xs text-stone-500 dark:text-stone-400 mt-0.5">
+                  {stability.trend
+                    ? `7-day slope: ${stability.trend.slope > 0 ? '+' : ''}${stability.trend.slope.toFixed(2)} pts/day · Projected next: ${stability.trend.projectedNextScore}`
+                    : 'Longitudinal regression active'}
+                </div>
+              </div>
+            </div>
+          )}
         </div>
 
         {/* 4 Supporting Metric Cards Grid */}
@@ -206,29 +251,87 @@ export const CaregiverOverviewPage: React.FC = () => {
       {/* 7-DAY LONGITUDINAL TREND CHART */}
       <TrendCharts summaries={summaries} />
 
-      {/* Quick Caregiver Support Guide */}
+      {/* Quick Caregiver Support Guide — AI generated from real data */}
       <div className="bg-white dark:bg-stone-900 rounded-3xl border border-warm-border dark:border-stone-800 p-6 shadow-warm">
-        <div className="flex items-center gap-2 mb-3">
+        <div className="flex items-center gap-2 mb-1">
           <Sparkles className="w-5 h-5 text-amber-600 dark:text-amber-400" />
-          <h3 className="font-bold text-stone-900 dark:text-stone-100 text-lg">Recommended Caregiver Routine For Today</h3>
+          <h3 className="font-bold text-stone-900 dark:text-stone-100 text-lg">AI-Generated Caregiver Recommendations</h3>
         </div>
+        <p className="text-xs text-stone-500 dark:text-stone-400 mb-4">
+          Dynamically generated from today's cognitive stability score, trend trajectory, and routine completion data.
+        </p>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm">
-          <div className="p-4 rounded-2xl bg-amber-50/60 dark:bg-amber-900/20 border border-amber-200/70 dark:border-amber-800/50">
-            <div className="font-bold text-amber-900 dark:text-amber-300 mb-1">Morning Orientation</div>
+          {/* Card 1: Driven by trend classification */}
+          <div className={`p-4 rounded-2xl border ${
+            stability.trendClassification === 'improving'
+              ? 'bg-emerald-50/60 dark:bg-emerald-900/20 border-emerald-200/70 dark:border-emerald-800/50'
+              : stability.trendClassification === 'attention_needed'
+              ? 'bg-red-50/60 dark:bg-red-900/20 border-red-200/70 dark:border-red-800/50'
+              : 'bg-amber-50/60 dark:bg-amber-900/20 border-amber-200/70 dark:border-amber-800/50'
+          }`}>
+            <div className={`font-bold mb-1 ${
+              stability.trendClassification === 'improving'
+                ? 'text-emerald-900 dark:text-emerald-300'
+                : stability.trendClassification === 'attention_needed'
+                ? 'text-red-900 dark:text-red-300'
+                : 'text-amber-900 dark:text-amber-300'
+            }`}>
+              {stability.trendClassification === 'improving'
+                ? '📈 Keep the Momentum'
+                : stability.trendClassification === 'attention_needed'
+                ? '⚠️ Closer Monitoring Needed'
+                : '📊 Maintain Current Routine'}
+            </div>
             <p className="text-stone-600 dark:text-stone-400 text-xs leading-relaxed">
-              Verify Ananya Devi has taken her ginger tea. The voice guidance was played at 08:15 AM.
+              {stability.trendClassification === 'improving'
+                ? `Score trending positively (+${stability.trend?.slope?.toFixed(1) ?? '0.0'} pts/day). Consider introducing a slightly more complex memory exercise today to maintain cognitive engagement.`
+                : stability.trendClassification === 'attention_needed'
+                ? `Score declining (${stability.trend?.slope?.toFixed(1) ?? '0.0'} pts/day). Reduce game complexity, increase rest periods, and notify the supervising ASHA worker if decline continues for 2+ days.`
+                : 'Score is stable. Maintain current care routine. Consistency is key for dementia patients — avoid sudden schedule changes.'}
             </p>
           </div>
-          <div className="p-4 rounded-2xl bg-emerald-50/60 dark:bg-emerald-900/20 border border-emerald-200/70 dark:border-emerald-800/50">
-            <div className="font-bold text-emerald-900 dark:text-emerald-300 mb-1">Afternoon Hydration</div>
+
+          {/* Card 2: Driven by accuracy score */}
+          <div className={`p-4 rounded-2xl border ${
+            stability.metrics.accuracyPct >= 75
+              ? 'bg-sky-50/60 dark:bg-sky-900/20 border-sky-200/70 dark:border-sky-800/50'
+              : 'bg-orange-50/60 dark:bg-orange-900/20 border-orange-200/70 dark:border-orange-800/50'
+          }`}>
+            <div className={`font-bold mb-1 ${
+              stability.metrics.accuracyPct >= 75
+                ? 'text-sky-900 dark:text-sky-300'
+                : 'text-orange-900 dark:text-orange-300'
+            }`}>
+              {stability.metrics.accuracyPct >= 75
+                ? '🎯 Good Recognition Today'
+                : '🎯 Recognition Needs Support'}
+            </div>
             <p className="text-stone-600 dark:text-stone-400 text-xs leading-relaxed">
-              Water hydration logged at 01:40 PM. Maintain flask at her favorite reading table.
+              {stability.metrics.accuracyPct >= 75
+                ? `Unassisted accuracy at ${stability.metrics.accuracyPct}%. The patient is recognising cultural motifs well. Voice affirmation after each correct tap will reinforce confidence.`
+                : `Accuracy is at ${stability.metrics.accuracyPct}%. Use familiar Assamese motifs (Muga silk, Kaziranga rhino) to lower cognitive load. Increase hint availability in game settings.`}
             </p>
           </div>
-          <div className="p-4 rounded-2xl bg-sky-50/60 dark:bg-sky-900/20 border border-sky-200/70 dark:border-sky-800/50">
-            <div className="font-bold text-sky-900 dark:text-sky-300 mb-1">Evening Sundown Protocol</div>
+
+          {/* Card 3: Driven by routine completion */}
+          <div className={`p-4 rounded-2xl border ${
+            stability.metrics.routineCompletionPct >= 60
+              ? 'bg-purple-50/60 dark:bg-purple-900/20 border-purple-200/70 dark:border-purple-800/50'
+              : 'bg-rose-50/60 dark:bg-rose-900/20 border-rose-200/70 dark:border-rose-800/50'
+          }`}>
+            <div className={`font-bold mb-1 ${
+              stability.metrics.routineCompletionPct >= 60
+                ? 'text-purple-900 dark:text-purple-300'
+                : 'text-rose-900 dark:text-rose-300'
+            }`}>
+              {stability.metrics.routineCompletionPct >= 60
+                ? '✅ Routine Adherence Good'
+                : '⏰ Routine Adherence Low'}
+            </div>
             <p className="text-stone-600 dark:text-stone-400 text-xs leading-relaxed">
-              Turn on warm ambient lighting by 05:00 PM to counteract evening disorientation.
+              {stability.metrics.routineCompletionPct >= 60
+                ? `${stability.metrics.routineCompletionPct}% of today's routines completed. Keep up hydration check-ins and ensure evening sundown protocol (warm lighting by 5 PM) is maintained.`
+                : `Only ${stability.metrics.routineCompletionPct}% routines completed. Send a gentle voice reminder for medication and hydration. Consider calling the ASHA worker to conduct an in-person check today.`}
             </p>
           </div>
         </div>

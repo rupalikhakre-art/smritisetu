@@ -5,15 +5,18 @@ import { WeatherPill } from '../../components/patient/WeatherPill';
 import { RoutineChecklist } from '../../components/patient/RoutineChecklist';
 import { storageRepo } from '../../services/storage/storageRepository';
 import { Patient } from '../../types/patient';
+import { RoutineCompletion } from '../../types/routine';
 import { CommunityPanel } from '../../components/patient/CommunityPanel';
 import { Sparkles, ArrowRight, Brain, PhoneCall, Calendar, Clock, Layers, Music } from 'lucide-react';
 
 export const PatientDashboard: React.FC = () => {
   const [patient, setPatient] = useState<Patient | null>(null);
   const [currentTime, setCurrentTime] = useState<string>('');
+  const [todayCompletions, setTodayCompletions] = useState<RoutineCompletion[]>([]);
 
   useEffect(() => {
     storageRepo.getPatient().then(setPatient);
+    storageRepo.getTodayCompletions().then(setTodayCompletions);
 
     const updateClock = () => {
       const now = new Date();
@@ -31,8 +34,41 @@ export const PatientDashboard: React.FC = () => {
     year: 'numeric',
   }).format(new Date());
 
-  const guidanceScript = 
-    `Namaskar ${patient?.name || 'Ananya Baideo'}. Good morning! Today is a calm and peaceful day in Guwahati along the Brahmaputra. Have your warm ginger tea, take your morning medication with fresh water, and enjoy your Muga silk memory exercise. Everything is peaceful and we are here with you.`;
+  // Gap 4: Dynamic voice script — generated from time-of-day + real completion data
+  const buildGuidanceScript = (): string => {
+    const name = patient?.name || 'Ananya Baideo';
+    const hour = new Date().getHours();
+    const completedCount = todayCompletions.filter(c => c.completed).length;
+
+    const greeting =
+      hour < 12 ? `Subho praata, ${name}! Good morning!` :
+      hour < 17 ? `Namaskar, ${name}! Good afternoon!` :
+                  `Saandha bhal hok, ${name}! Good evening!`;
+
+    const teaDone   = todayCompletions.some(c => c.completed && c.routineId?.includes('tea'));
+    const medDone   = todayCompletions.some(c => c.completed && c.routineId?.includes('med'));
+    const waterDone = todayCompletions.some(c => c.completed && c.routineId?.includes('water'));
+
+    const reminders: string[] = [];
+    if (!teaDone)   reminders.push('Please have your warm ginger tea.');
+    if (!medDone)   reminders.push('Remember to take your medicine with a glass of water.');
+    if (!waterDone) reminders.push('Drink some water and stay hydrated.');
+
+    const routineStatus = completedCount === 0
+      ? "You have not started your routines yet today. Let's begin gently."
+      : reminders.length === 0
+      ? `You have completed all ${completedCount} routines today. Excellent work!`
+      : reminders.join(' ');
+
+    const timePrompt =
+      hour < 12 ? 'It is a beautiful morning along the Brahmaputra. ' :
+      hour < 17 ? 'The afternoon is peaceful and calm today. ' :
+                  'It is a gentle evening. Rest and relax. ';
+
+    return `${greeting} ${timePrompt}${routineStatus} Your care team is always here with you.`;
+  };
+
+  const guidanceScript = buildGuidanceScript();
 
   return (
     <div className="space-y-7 animate-calm-fade-in max-w-4xl mx-auto">
