@@ -7,6 +7,7 @@ import { storageRepo } from '../../services/storage/storageRepository';
 import { Patient } from '../../types/patient';
 import { RoutineCompletion } from '../../types/routine';
 import { CommunityPanel } from '../../components/patient/CommunityPanel';
+import { LostModeButton } from '../../components/patient/LostModeButton';
 import { Sparkles, ArrowRight, Brain, PhoneCall, Calendar, Clock, Layers, Music } from 'lucide-react';
 
 export const PatientDashboard: React.FC = () => {
@@ -214,6 +215,11 @@ export const PatientDashboard: React.FC = () => {
 
       {/* COMMUNITY PANEL — Fellow members on their care journey */}
       <CommunityPanel />
+
+      {/* LOST MODE — Emergency location alert */}
+      <section aria-label="Lost Mode Emergency">
+        <LostModeButton />
+      </section>
 
       {/* QUICK EMERGENCY / CAREGIVER CALL BUTTON */}
       <section aria-label="Emergency and Family Connect">

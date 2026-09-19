@@ -1,10 +1,18 @@
-export type AlertSeverity = 'info' | 'observation_needed' | 'attention_recommended';
+export type AlertSeverity = 'info' | 'observation_needed' | 'attention_recommended' | 'critical';
 
-export type AlertCategory = 
+export type AlertCategory =
   | 'sundowning_drift'
   | 'hesitation_spike'
   | 'routine_lapse'
-  | 'latency_prolongation';
+  | 'latency_prolongation'
+  | 'patient_lost';
+
+export interface GPSLocation {
+  latitude: number;
+  longitude: number;
+  accuracy: number; // metres
+  mapsUrl: string;  // Google Maps deep-link
+}
 
 export interface BehavioralAlert {
   id: string;
@@ -19,4 +27,6 @@ export interface BehavioralAlert {
   timestamp: string;
   read: boolean;
   resolved: boolean;
+  /** Only present for patient_lost alerts */
+  location?: GPSLocation;
 }

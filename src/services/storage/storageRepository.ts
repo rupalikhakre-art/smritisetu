@@ -2,7 +2,7 @@ import { idb } from './idb';
 import { Patient } from '../../types/patient';
 import { RoutineItem, RoutineCompletion } from '../../types/routine';
 import { GameSession } from '../../types/game';
-import { BehavioralAlert } from '../../types/alerts';
+import { BehavioralAlert, GPSLocation } from '../../types/alerts';
 import { CognitiveStabilityScore, DailyTelemetrySummary } from '../../types/telemetry';
 
 // ── AI Engines (replacing original deterministic engines) ─────────────────────
@@ -233,6 +233,65 @@ class StorageRepository {
         await idb.put<BehavioralAlert>('alerts', alert);
       }
     }
+  }
+  // LOST MODE
+  public async triggerLostMode(patientId: string = DEMO_PATIENT.id): Promise<BehavioralAlert> {
+    await this.initialize();
+
+    // ── 1. Acquire GPS location ──────────────────────────────────────────────
+    let location: GPSLocation | undefined;
+    try {
+      const pos = await new Promise<GeolocationPosition>((resolve, reject) => {
+        if (!navigator.geolocation) { reject(new Error('Geolocation not supported')); return; }
+        navigator.geolocation.getCurrentPosition(resolve, reject, {
+          enableHighAccuracy: true,
+          timeout: 10_000,
+          maximumAge: 0,
+        });
+      });
+      const { latitude, longitude, accuracy } = pos.coords;
+      location = {
+        latitude,
+        longitude,
+        accuracy: Math.round(accuracy),
+        mapsUrl: `https://www.google.com/maps?q=${latitude},${longitude}`,
+      };
+    } catch (_) {
+      // GPS unavailable — alert still fires without coordinates
+    }
+
+    const patient = await this.getPatient(patientId);
+    const ts = new Date().toISOString();
+    const locationText = location
+      ? `GPS coordinates: ${location.latitude.toFixed(5)}, ${location.longitude.toFixed(5)} (±${location.accuracy}m). Open in Maps: ${location.mapsUrl}`
+      : 'GPS coordinates could not be obtained — please call the patient immediately.';
+
+    // ── 2. Build critical alert ───────────────────────────────────────────────
+    const alert: BehavioralAlert = {
+      id:             `alert-lost-${patientId}-${Date.now()}`,
+      patientId,
+      category:       'patient_lost',
+      severity:       'critical',
+      title:          `⚠️ LOST MODE ACTIVATED — ${patient.name}`,
+      regionalTitle:  'হেৰুওৱা ৰোগী — তৎক্ষণাত যোগাযোগ কৰক',
+      description:    `${patient.name} (${patient.age}, ${patient.location}) has activated Lost Mode at ${new Date(ts).toLocaleString('en-IN')}. ${locationText}`,
+      clinicalExplanation:
+        'Patient self-activated the Lost Mode emergency button, indicating they may feel disoriented or lost. This is a high-priority safety alert.',
+      suggestedAction:
+        `Call ${patient.caregiverName} at ${patient.emergencyContact?.phone ?? 'the registered number'} immediately. ` +
+        `Also contact ASHA worker ${patient.ashaWorkerName} (${patient.ashaWorkerId}). ` +
+        (location ? `Share this Maps link with them: ${location.mapsUrl}` : 'Initiate a local search immediately.'),
+      timestamp:      ts,
+      read:           false,
+      resolved:       false,
+      location,
+    };
+
+    // ── 3. Persist & queue sync ───────────────────────────────────────────────
+    await idb.put<BehavioralAlert>('alerts', alert);
+    await syncService.enqueue('alert', 'CREATE', alert);
+
+    return alert;
   }
 }
 
