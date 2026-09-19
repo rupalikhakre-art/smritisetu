@@ -1,6 +1,8 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { VoiceGuidanceButton } from '../../components/common/VoiceGuidanceButton';
+import { streakService } from '../../services/streak/streakService';
+import { PatientStreakInfo } from '../../types/streak';
 import {
   Brain,
   Layers,
@@ -9,12 +11,20 @@ import {
   Sparkles,
   ArrowRight,
   Heart,
-  ShieldCheck,
   ArrowLeft,
+  Flame,
+  Trophy,
+  CheckCircle2,
+  Users,
 } from 'lucide-react';
 
 export const SmritiXoraniGamePage: React.FC = () => {
   const navigate = useNavigate();
+  const [streakInfo, setStreakInfo] = useState<PatientStreakInfo | null>(null);
+
+  useEffect(() => {
+    streakService.getPatientStreak().then(setStreakInfo);
+  }, []);
 
   const games = [
     {
@@ -92,11 +102,112 @@ export const SmritiXoraniGamePage: React.FC = () => {
           </div>
 
           <VoiceGuidanceButton
-            promptText="Welcome to Smriti Xorani. Choose a memory game below, or tap the large golden button to start today's recommended exercise. There is no hurry."
+            promptText="Welcome to Smriti Xorani. Choose a memory game below to maintain your 7 day memory streak with your friends. There is no hurry."
             label="Listen to Guidance"
           />
         </div>
       </div>
+
+      {/* DEDICATED GAME STREAK & MILESTONE BANNER */}
+      {streakInfo && (
+        <section aria-label="Game Streak and Community Standing">
+          <div className="bg-gradient-to-br from-amber-500 via-orange-600 to-amber-700 text-white rounded-3xl p-6 shadow-warm border-2 border-amber-300 relative overflow-hidden">
+            {/* Background decorative flame silhouette */}
+            <div className="absolute right-0 top-0 opacity-10 pointer-events-none transform translate-x-4 -translate-y-4">
+              <Flame className="w-56 h-56 text-white" />
+            </div>
+
+            <div className="relative z-10 space-y-4">
+              {/* Streak Top Row */}
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-white/20">
+                <div className="flex items-center gap-3">
+                  <div className="w-13 h-13 rounded-2xl bg-white/20 backdrop-blur-md border border-white/30 flex items-center justify-center shadow-inner">
+                    <Flame className="w-8 h-8 text-amber-200 fill-amber-300 animate-gentle-pulse" />
+                  </div>
+                  <div>
+                    <div className="flex items-center gap-2">
+                      <span className="text-2xl sm:text-3xl font-black">
+                        {streakInfo.currentStreak} Day Memory Streak
+                      </span>
+                      <span className="text-xs font-bold px-2.5 py-0.5 rounded-full bg-white/25 text-amber-100">
+                        ৭ দিনৰ ধাৰাবাহিকতা
+                      </span>
+                    </div>
+                    <p className="text-amber-100 text-xs sm:text-sm font-medium">
+                      Play 1 game today to keep your streak glowing and climb the community ranks!
+                    </p>
+                  </div>
+                </div>
+
+                {/* Friend Circle Standing */}
+                <Link
+                  to="/patient"
+                  className="flex items-center gap-2 px-3.5 py-2 rounded-2xl bg-white/20 hover:bg-white/30 backdrop-blur-md border border-white/30 transition-all text-xs sm:text-sm font-bold self-start sm:self-auto"
+                >
+                  <Trophy className="w-4 h-4 text-amber-200" />
+                  <span>#{streakInfo.rankInCommunity} in Guwahati Seniors Circle</span>
+                  <ArrowRight className="w-3.5 h-3.5 text-amber-200" />
+                </Link>
+              </div>
+
+              {/* 7-Day Consistency Week Bubbles */}
+              <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pt-1">
+                <div>
+                  <div className="text-xs font-bold text-amber-100 uppercase tracking-wider mb-2">
+                    7-Day Consistency Tracker (সাপ্তাহিক প্ৰগতি)
+                  </div>
+                  <div className="flex items-center gap-2">
+                    {streakInfo.weeklyHistory.map((day) => (
+                      <div
+                        key={day.date}
+                        className={`flex flex-col items-center justify-center w-10 h-12 rounded-2xl text-xs font-bold transition-all shadow-sm ${
+                          day.isCompleted
+                            ? 'bg-amber-300 text-amber-950 scale-105 border-2 border-amber-200'
+                            : day.isToday
+                            ? 'bg-white/30 text-white border-2 border-dashed border-white animate-pulse'
+                            : 'bg-white/10 text-amber-200 border border-white/10'
+                        }`}
+                      >
+                        <span className="text-[11px] leading-tight opacity-90">{day.regionalDayName}</span>
+                        {day.isCompleted ? (
+                          <CheckCircle2 className="w-4 h-4 text-emerald-800 stroke-[3] mt-0.5" />
+                        ) : (
+                          <span className="text-[10px] text-amber-200 mt-1">Today</span>
+                        )}
+                      </div>
+                    ))}
+                  </div>
+                </div>
+
+                {/* Milestone Roadmap Badges */}
+                <div className="bg-black/15 p-3.5 rounded-2xl border border-white/20 backdrop-blur-xs">
+                  <div className="text-[11px] font-bold text-amber-200 uppercase tracking-wider mb-1.5 flex items-center justify-between">
+                    <span>Milestones Roadmap (পুৰস্কাৰ)</span>
+                    <span className="text-[10px] text-amber-100">Next: 14 Days</span>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    {streakInfo.milestones.map((m) => (
+                      <div
+                        key={m.days}
+                        className={`flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-xs font-bold transition-all ${
+                          m.unlocked
+                            ? 'bg-amber-300/90 text-amber-950 shadow-xs'
+                            : 'bg-white/10 text-white/60 border border-dashed border-white/20'
+                        }`}
+                        title={`${m.title}: ${m.description}`}
+                      >
+                        <span className="text-base">{m.icon}</span>
+                        <span className="text-[11px]">{m.days}d</span>
+                        {m.unlocked && <span className="text-[9px] bg-emerald-700 text-white px-1 rounded-sm">✓</span>}
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      )}
 
       {/* ONE-TAP HERO: START TODAY'S RECOMMENDED GAME */}
       <section aria-label="Quick Start Game">
@@ -108,7 +219,7 @@ export const SmritiXoraniGamePage: React.FC = () => {
             <div className="space-y-1">
               <div className="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-white/20 text-white text-xs font-bold">
                 <Sparkles className="w-3.5 h-3.5 text-amber-200" />
-                <span>One-Tap Simplicity</span>
+                <span>One-Tap Simplicity • Strengthen Today's Streak</span>
               </div>
               <h2 className="text-2xl sm:text-3xl font-black text-white">
                 Start Today's Recommended Game (আজিৰ খেল)
@@ -125,7 +236,7 @@ export const SmritiXoraniGamePage: React.FC = () => {
         </Link>
       </section>
 
-      {/* THREE DEDICATED MEMORY GAME CARDS */}
+      {/* FOUR DEDICATED MEMORY GAME CARDS */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
         {games.map((game) => {
           const Icon = game.icon;
@@ -166,6 +277,22 @@ export const SmritiXoraniGamePage: React.FC = () => {
             </Link>
           );
         })}
+      </div>
+
+      {/* Community Connection Bar */}
+      <div className="bg-amber-50/70 dark:bg-stone-900 rounded-2xl border border-amber-200 dark:border-stone-800 p-5 flex flex-col sm:flex-row items-center justify-between gap-3 text-stone-700 dark:text-stone-300 text-sm">
+        <div className="flex items-center gap-3">
+          <Users className="w-6 h-6 text-amber-700 dark:text-amber-400 shrink-0" />
+          <span>
+            Padmini Kalita (12d) & Hemanta Bora (8d) also practiced today! Keep up your wonderful streak.
+          </span>
+        </div>
+        <Link
+          to="/patient"
+          className="text-xs font-bold px-3.5 py-1.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white transition-colors shrink-0"
+        >
+          View Community Circle →
+        </Link>
       </div>
 
       {/* Reassurance Footer */}
