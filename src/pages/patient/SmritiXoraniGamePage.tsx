@@ -8,6 +8,7 @@ import {
   Layers,
   Music,
   Mic,
+  Camera,
   Sparkles,
   ArrowRight,
   Heart,
@@ -70,6 +71,17 @@ export const SmritiXoraniGamePage: React.FC = () => {
       iconBg: 'bg-rose-100 dark:bg-rose-900/40 text-rose-800 dark:text-rose-300 border-rose-300 dark:border-rose-700',
       icon: Mic,
       tag: '🆕 Voice Game',
+    },
+    {
+      to: '/patient/smriti-xorani/photo',
+      title: 'Mukh Chinibo: Family Faces',
+      regionalTitle: 'মুখ চিনিব (Photo & Video Recognition)',
+      description: 'Watch a short video clip and use photo clues to recognise which family member or friend is shown. Warm and personal.',
+      cognitiveFocus: 'Visual Person Recognition',
+      color: 'border-violet-300 dark:border-violet-700 bg-gradient-to-br from-white dark:from-stone-900 to-violet-50/50 dark:to-violet-900/10',
+      iconBg: 'bg-violet-100 dark:bg-violet-900/40 text-violet-800 dark:text-violet-300 border-violet-300 dark:border-violet-700',
+      icon: Camera,
+      tag: '🆕 Video Game',
     },
   ];
 
@@ -236,8 +248,8 @@ export const SmritiXoraniGamePage: React.FC = () => {
         </Link>
       </section>
 
-      {/* FOUR DEDICATED MEMORY GAME CARDS */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      {/* FIVE DEDICATED MEMORY GAME CARDS */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-4">
         {games.map((game) => {
           const Icon = game.icon;
           return (
