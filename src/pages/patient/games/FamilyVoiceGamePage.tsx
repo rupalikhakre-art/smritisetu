@@ -425,7 +425,7 @@ export const FamilyVoiceGamePage: React.FC = () => {
               type="button"
               onClick={playVoice}
               disabled={gameState === 'listening' || gameState === 'correct' || gameState === 'assisted'}
-              className={`mx-auto flex flex-col items-center gap-2 w-32 h-32 rounded-3xl border-4 transition-all duration-200 shadow-lg
+              className={`mx-auto flex flex-col items-center justify-center gap-2 px-8 py-5 rounded-3xl border-4 transition-all duration-200 shadow-lg
                 ${gameState === 'listening'
                   ? 'bg-rose-500 border-rose-400 text-white scale-105 cursor-not-allowed'
                   : gameState === 'intro' || gameState === 'choosing'
@@ -435,13 +435,13 @@ export const FamilyVoiceGamePage: React.FC = () => {
               aria-label="Play voice"
             >
               {gameState === 'listening'
-                ? <Volume2 className="w-12 h-12 animate-pulse" />
+                ? <Volume2 className="w-10 h-10 animate-pulse" />
                 : isSpeaking
-                ? <Loader2 className="w-12 h-12 animate-spin" />
-                : <Play className="w-12 h-12" />
+                ? <Loader2 className="w-10 h-10 animate-spin" />
+                : <Play className="w-10 h-10" />
               }
-              <span className="text-xs font-bold">
-                {gameState === 'listening' ? 'Playing…' : gameState === 'choosing' ? 'Replay' : 'Play Voice'}
+              <span className="text-sm font-bold tracking-wide">
+                {gameState === 'listening' ? 'Playing…' : gameState === 'choosing' ? 'Replay Voice' : 'Play Voice'}
               </span>
             </button>
 

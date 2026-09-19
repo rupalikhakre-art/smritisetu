@@ -237,40 +237,40 @@ export const SmritiXoraniGamePage: React.FC = () => {
       </section>
 
       {/* FOUR DEDICATED MEMORY GAME CARDS */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         {games.map((game) => {
           const Icon = game.icon;
           return (
             <Link
               key={game.to}
               to={game.to}
-              className={`group touch-target-lg rounded-3xl border-2 p-6 shadow-warm hover:shadow-warm-hover transition-all flex flex-col justify-between ${game.color} hover:scale-[1.02]`}
+              className={`group touch-target-lg rounded-3xl border-2 p-4 sm:p-5 shadow-warm hover:shadow-warm-hover transition-all flex flex-col justify-between ${game.color} hover:scale-[1.02]`}
             >
-              <div className="space-y-3">
-                <div className="flex items-center justify-between">
-                  <div className={`w-14 h-14 rounded-2xl border-2 flex items-center justify-center shadow-sm ${game.iconBg}`}>
-                    <Icon className="w-7 h-7" />
+              <div className="space-y-2.5">
+                <div className="flex items-start justify-between gap-2">
+                  <div className={`w-12 h-12 rounded-2xl border-2 flex items-center justify-center shadow-sm shrink-0 ${game.iconBg}`}>
+                    <Icon className="w-6 h-6" />
                   </div>
-                  <span className="text-xs font-bold px-2.5 py-1 rounded-full bg-white/80 dark:bg-stone-800/80 border border-stone-200 dark:border-stone-700 text-stone-700 dark:text-stone-300">
+                  <span className="text-[11px] font-bold px-2 py-0.5 rounded-full bg-white/80 dark:bg-stone-800/80 border border-stone-200 dark:border-stone-700 text-stone-700 dark:text-stone-300 text-right leading-snug">
                     {game.tag}
                   </span>
                 </div>
 
                 <div>
-                  <h3 className="text-xl font-extrabold text-stone-900 dark:text-stone-100 leading-tight">
+                  <h3 className="text-base font-extrabold text-stone-900 dark:text-stone-100 leading-snug">
                     {game.title}
                   </h3>
-                  <div className="text-xs font-bold text-amber-800 dark:text-amber-400 mt-1">
+                  <div className="text-[11px] font-bold text-amber-800 dark:text-amber-400 mt-0.5 leading-snug">
                     {game.regionalTitle}
                   </div>
                 </div>
 
-                <p className="text-stone-600 dark:text-stone-400 text-xs sm:text-sm leading-relaxed font-medium">
+                <p className="text-stone-600 dark:text-stone-400 text-xs leading-relaxed font-medium">
                   {game.description}
                 </p>
               </div>
 
-              <div className="mt-6 pt-4 border-t border-stone-200/70 dark:border-stone-700/60 flex items-center justify-between text-xs font-bold text-stone-900 dark:text-stone-100">
+              <div className="mt-4 pt-3 border-t border-stone-200/70 dark:border-stone-700/60 flex items-center justify-between text-xs font-bold text-stone-900 dark:text-stone-100">
                 <span>Play This Game</span>
                 <ArrowRight className="w-4 h-4 text-amber-800 dark:text-amber-400 group-hover:translate-x-1 transition-transform" />
               </div>

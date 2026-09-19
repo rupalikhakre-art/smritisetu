@@ -223,13 +223,16 @@ export const CommunityPanel: React.FC = () => {
                     {/* Left: Rank, Avatar, Name, Location & Badges */}
                     <div className="flex items-center gap-3 min-w-0">
                       {/* Rank Indicator */}
-                      <div className="w-9 h-9 rounded-xl flex items-center justify-center font-black text-xs shrink-0 bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-700 shadow-sm">
-                        {isTop3 ? (
-                          <span className="text-xs">{rankBadges[rank - 1]}</span>
-                        ) : (
+                      {isTop3 ? (
+                        <div className="w-10 h-10 rounded-xl flex flex-col items-center justify-center font-black shrink-0 bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-700 shadow-sm gap-0.5">
+                          <span className="text-base leading-none">{['👑', '🥈', '🥉'][rank - 1]}</span>
+                          <span className="text-[10px] leading-none text-stone-600 dark:text-stone-400">{rank === 1 ? '1st' : rank === 2 ? '2nd' : '3rd'}</span>
+                        </div>
+                      ) : (
+                        <div className="w-9 h-9 rounded-xl flex items-center justify-center font-black text-xs shrink-0 bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-700 shadow-sm">
                           <span className="text-stone-600 dark:text-stone-400 font-bold">#{rank}</span>
-                        )}
-                      </div>
+                        </div>
+                      )}
 
                       {/* Avatar */}
                       <div
