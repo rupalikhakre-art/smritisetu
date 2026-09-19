@@ -163,3 +163,47 @@
   z-index: 50;
   letter-spacing: 0.02em;
 }
+
+/* ── Inactivity Guard Animations ───────────────────────────────────── */
+@keyframes inactivity-warning-pulse {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.5);
+    transform: scale(1);
+  }
+  50% {
+    box-shadow: 0 0 0 24px rgba(245, 158, 11, 0);
+    transform: scale(1.06);
+  }
+}
+
+@keyframes inactivity-alarm-pulse {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.7);
+    transform: scale(1);
+  }
+  50% {
+    box-shadow: 0 0 0 30px rgba(239, 68, 68, 0);
+    transform: scale(1.1);
+  }
+}
+
+@keyframes inactivity-countdown-shake {
+  0%, 100% { transform: translateX(0); }
+  10% { transform: translateX(-4px); }
+  20% { transform: translateX(4px); }
+  30% { transform: translateX(-3px); }
+  40% { transform: translateX(3px); }
+  50% { transform: translateX(0); }
+}
+
+.inactivity-warning-pulse {
+  animation: inactivity-warning-pulse 2s infinite ease-in-out;
+}
+
+.inactivity-alarm-pulse {
+  animation: inactivity-alarm-pulse 1.2s infinite ease-in-out;
+}
+
+.inactivity-countdown-urgent {
+  animation: inactivity-countdown-shake 0.6s infinite ease-in-out;
+}

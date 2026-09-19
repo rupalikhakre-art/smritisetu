@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useCallback } from 'react';
 import { Outlet, Link, useLocation } from 'react-router-dom';
 import { Home, PhoneCall, Brain, CheckSquare } from 'lucide-react';
+import { InactivityGuard } from '../components/patient/InactivityGuard';
 
 const GUIDANCE_KEY = 'smritisetu_guidance_highlight';
 
@@ -53,6 +54,9 @@ export const PatientLayout: React.FC = () => {
 
   return (
     <div className="max-w-4xl mx-auto px-4 py-6 sm:px-6">
+      {/* Inactivity Guard — warns patient before alerting caregiver */}
+      <InactivityGuard />
+
       {/* Patient Main Viewport */}
       <div className="pb-24">
         <Outlet />
