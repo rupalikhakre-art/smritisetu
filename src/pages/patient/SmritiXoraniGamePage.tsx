@@ -5,6 +5,7 @@ import {
   Brain,
   Layers,
   Music,
+  Mic,
   Sparkles,
   ArrowRight,
   Heart,
@@ -48,6 +49,17 @@ export const SmritiXoraniGamePage: React.FC = () => {
       iconBg: 'bg-purple-100 dark:bg-purple-900/40 text-purple-800 dark:text-purple-300 border-purple-300 dark:border-purple-700',
       icon: Music,
       tag: 'Folk Rhythm',
+    },
+    {
+      to: '/patient/smriti-xorani/voice',
+      title: 'Aawaj Chinibo: Family Voice',
+      regionalTitle: 'আৱাজ চিনিব (Voice Recognition)',
+      description: 'Listen to a voice and recognise which family member or care worker is speaking. A warm and personal memory exercise.',
+      cognitiveFocus: 'Auditory Person Recognition',
+      color: 'border-rose-300 dark:border-rose-700 bg-gradient-to-br from-white dark:from-stone-900 to-rose-50/50 dark:to-rose-900/10',
+      iconBg: 'bg-rose-100 dark:bg-rose-900/40 text-rose-800 dark:text-rose-300 border-rose-300 dark:border-rose-700',
+      icon: Mic,
+      tag: '🆕 Voice Game',
     },
   ];
 
@@ -114,7 +126,7 @@ export const SmritiXoraniGamePage: React.FC = () => {
       </section>
 
       {/* THREE DEDICATED MEMORY GAME CARDS */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
         {games.map((game) => {
           const Icon = game.icon;
           return (

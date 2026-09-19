@@ -38,7 +38,7 @@ export interface GameAttempt {
 export interface GameSession {
   id: string;
   patientId: string;
-  gameType: 'smriti_xorani_match' | 'smriti_xorani_pairs' | 'smriti_xorani_rhythm';
+  gameType: 'smriti_xorani_match' | 'smriti_xorani_pairs' | 'smriti_xorani_rhythm' | 'family_voice_recognition';
   difficultyLevel: 1 | 2 | 3 | 4;
   totalRounds: number;
   correctAnswers: number;

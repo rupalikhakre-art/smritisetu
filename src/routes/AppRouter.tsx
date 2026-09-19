@@ -13,6 +13,7 @@ import { SmritiXoraniGamePage } from '../pages/patient/SmritiXoraniGamePage';
 import { MotifMatchPage } from '../pages/patient/games/MotifMatchPage';
 import { CulturalPairMatchPage } from '../pages/patient/games/CulturalPairMatchPage';
 import { RhythmRecallPage } from '../pages/patient/games/RhythmRecallPage';
+import { FamilyVoiceGamePage } from '../pages/patient/games/FamilyVoiceGamePage';
 import { GameResultPage } from '../pages/patient/GameResultPage';
 import { ContactPage } from '../pages/patient/ContactPage';
 
@@ -40,6 +41,7 @@ export const AppRouter: React.FC = () => {
           <Route path="smriti-xorani/match" element={<MotifMatchPage />} />
           <Route path="smriti-xorani/pairs" element={<CulturalPairMatchPage />} />
           <Route path="smriti-xorani/rhythm" element={<RhythmRecallPage />} />
+          <Route path="smriti-xorani/voice"  element={<FamilyVoiceGamePage />} />
 
           <Route path="game-result" element={<GameResultPage />} />
           <Route path="contact" element={<ContactPage />} />
