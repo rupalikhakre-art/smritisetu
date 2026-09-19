@@ -3,14 +3,14 @@ import { AlertTriangle, ShieldAlert, HandMetal, Volume2, VolumeX } from 'lucide-
 import { idb } from '../../services/storage/idb';
 
 interface InactivityGuardProps {
-  /** Milliseconds of inactivity before the warning appears (default: 3 minutes) */
+  /** Milliseconds of inactivity before the warning appears (default: 1 minute) */
   idleTimeoutMs?: number;
   /** Seconds the patient has to dismiss the warning before the alert fires (default: 30) */
   warningCountdownSec?: number;
 }
 
 export const InactivityGuard: React.FC<InactivityGuardProps> = ({
-  idleTimeoutMs = 3 * 60 * 1000, // 3 minutes
+  idleTimeoutMs = 1 * 60 * 1000, // 1 minute
   warningCountdownSec = 30,
 }) => {
   const [showWarning, setShowWarning] = useState(false);
@@ -22,6 +22,7 @@ export const InactivityGuard: React.FC<InactivityGuardProps> = ({
   const countdownTimerRef = useRef<ReturnType<typeof setInterval> | null>(null);
   const audioContextRef = useRef<AudioContext | null>(null);
   const oscillatorRef = useRef<OscillatorNode | null>(null);
+  const lfoRef = useRef<OscillatorNode | null>(null);
 
   // ── Reset the idle timer ─────────────────────────────────────────────
   const resetIdleTimer = useCallback(() => {
@@ -147,6 +148,7 @@ export const InactivityGuard: React.FC<InactivityGuardProps> = ({
       lfo.frequency.value = 3;
       lfoGain.gain.value = 200;
       lfo.start();
+      lfoRef.current = lfo;
     } catch {
       // Audio not supported — silent fail
     }
@@ -154,6 +156,10 @@ export const InactivityGuard: React.FC<InactivityGuardProps> = ({
 
   const stopAlarmSound = () => {
     try {
+      if (lfoRef.current) {
+        lfoRef.current.stop();
+        lfoRef.current = null;
+      }
       if (oscillatorRef.current) {
         oscillatorRef.current.stop();
         oscillatorRef.current = null;
